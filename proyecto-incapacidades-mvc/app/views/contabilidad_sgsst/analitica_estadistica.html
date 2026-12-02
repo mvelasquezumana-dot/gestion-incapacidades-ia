@@ -1,0 +1,453 @@
+{% extends "base.html" %}
+{% block title %}Analítica Estadística y Decisiones{% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">Analítica Estadística y Soporte a Decisiones</h1>
+    <p class="text-sm text-slate-500">Análisis descriptivo, financiero, epidemiológico y predictivo sobre el ausentismo y la recuperación de cartera ante EPS y ARL.</p>
+  </div>
+  <div class="flex flex-wrap gap-2 print:hidden">
+    <a href="/analitica/exportar-csv?entidad={{ filtro_entidad }}&area={{ filtro_area }}&contingencia={{ filtro_contingencia }}&estado={{ filtro_estado }}"
+      class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+      ⬇ Exportar Datos CSV
+    </a>
+    <button type="button" onclick="window.print()"
+      class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 text-xs font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+      🖨 Imprimir / Guardar PDF
+    </button>
+  </div>
+</div>
+
+<!-- Filtros Dinámicos -->
+<form method="get" action="/analitica" class="bg-white rounded-2xl border border-slate-200 p-4 mb-6 shadow-sm flex flex-wrap gap-3 items-end text-xs print:hidden">
+  <div>
+    <label class="block text-slate-500 font-medium mb-1">Entidad EPS / ARL</label>
+    <select name="entidad" class="border border-slate-300 rounded-lg px-3 py-1.5">
+      <option value="">Todas las entidades</option>
+      {% for e in datos.filtros_opciones.entidades %}
+      <option value="{{ e.nit_entidad }}" {% if filtro_entidad == e.nit_entidad %}selected{% endif %}>{{ e.nombre_eps_arl }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="block text-slate-500 font-medium mb-1">Área organizacional</label>
+    <select name="area" class="border border-slate-300 rounded-lg px-3 py-1.5">
+      <option value="">Todas las áreas</option>
+      {% for a in datos.filtros_opciones.areas %}
+      <option value="{{ a }}" {% if filtro_area == a %}selected{% endif %}>{{ a }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="block text-slate-500 font-medium mb-1">Tipo de contingencia</label>
+    <select name="contingencia" class="border border-slate-300 rounded-lg px-3 py-1.5">
+      <option value="">Todas</option>
+      {% for c in datos.filtros_opciones.contingencias %}
+      <option value="{{ c }}" {% if filtro_contingencia == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="block text-slate-500 font-medium mb-1">Estado financiero</label>
+    <select name="estado" class="border border-slate-300 rounded-lg px-3 py-1.5">
+      <option value="">Todos</option>
+      {% for st in ['Transcrita', 'Cobrada', 'Rechazada', 'Pagada'] %}
+      <option value="{{ st }}" {% if filtro_estado == st %}selected{% endif %}>{{ st }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button class="bg-slate-800 hover:bg-slate-900 text-white font-semibold px-4 py-1.5 rounded-lg transition">Aplicar Filtros</button>
+  <a href="/analitica" class="text-teal-700 hover:underline py-1.5 font-medium">Restablecer</a>
+</form>
+
+{% if datos.vacio %}
+  <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500">
+    No hay registros que coincidan con los filtros seleccionados.
+  </div>
+{% else %}
+
+<!-- Fila 1: KPIs Ejecutivos -->
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 mb-6">
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Volumen Total</div>
+    <div class="text-2xl font-bold text-slate-900 mt-1">{{ datos.kpis.total_casos }} casos</div>
+    <div class="text-xs text-teal-700 font-semibold mt-0.5">{{ datos.kpis.total_dias }} días perdidos</div>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Recuperación Cartera</div>
+    <div class="text-2xl font-bold {% if datos.kpis.tasa_recuperacion >= 65 %}text-emerald-700{% elif datos.kpis.tasa_recuperacion >= 40 %}text-amber-600{% else %}text-rose-600{% endif %} mt-1">
+      {{ datos.kpis.tasa_recuperacion }}%
+    </div>
+    <div class="text-xs text-slate-500 mt-0.5">Recaudado: {{ datos.kpis.valor_pagado|cop }}</div>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Cartera en Riesgo</div>
+    <div class="text-2xl font-bold text-rose-700 mt-1">{{ datos.kpis.valor_rechazado|cop }}</div>
+    <div class="text-xs text-slate-500 mt-0.5">Tasa rechazo: {{ datos.kpis.tasa_rechazo_real }}%</div>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Oportunidad Reporte</div>
+    <div class="text-2xl font-bold {% if datos.kpis.tasa_oportunidad >= 85 %}text-emerald-700{% else %}text-amber-600{% endif %} mt-1">
+      {{ datos.kpis.tasa_oportunidad }}%
+    </div>
+    <div class="text-xs text-slate-500 mt-0.5">Dentro de 2 días hábiles</div>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Riesgo IA Promedio</div>
+    <div class="text-2xl font-bold text-teal-800 mt-1">{{ datos.kpis.riesgo_ia_prom }}/100</div>
+    <div class="text-xs text-slate-500 mt-0.5">Prolongados (&ge;90d): {{ datos.kpis.casos_prolongados }}</div>
+  </div>
+  <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+    <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Costo Promedio / Caso</div>
+    <div class="text-2xl font-bold text-slate-900 mt-1">{{ datos.kpis.costo_promedio_caso|cop }}</div>
+    <div class="text-xs text-slate-500 mt-0.5">Empleador: {{ datos.kpis.valor_empleador|cop }}</div>
+  </div>
+</div>
+
+<!-- Bloque de Estadística Descriptiva de Duración -->
+<div class="bg-gradient-to-r from-teal-50 via-white to-emerald-50 rounded-2xl border border-teal-200 p-5 mb-6 shadow-sm">
+  <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+    <div>
+      <h2 class="text-sm font-bold text-slate-900">Estadística Descriptiva de Duración del Ausentismo (días)</h2>
+      <p class="text-xs text-slate-600">Métricas de tendencia central, dispersión y percentiles para distinguir incapacidades comunes de episodios atípicos prolongados.</p>
+    </div>
+    <span class="text-xs font-semibold bg-white border border-teal-200 text-teal-800 px-3 py-1 rounded-full">
+      Tasa de Prórrogas: {{ datos.kpis.tasa_prorroga }}%
+    </span>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 text-center">
+    <div class="bg-white rounded-xl border border-slate-200 p-3">
+      <div class="text-[11px] text-slate-500">Mínimo</div>
+      <div class="text-lg font-bold text-slate-800">{{ datos.descriptiva.minimo }}d</div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-3">
+      <div class="text-[11px] text-slate-500">Mediana (P50)</div>
+      <div class="text-lg font-bold text-teal-700">{{ datos.descriptiva.mediana }}d</div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-3">
+      <div class="text-[11px] text-slate-500">Media (Promedio)</div>
+      <div class="text-lg font-bold text-slate-900">{{ datos.descriptiva.media }}d</div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-3">
+      <div class="text-[11px] text-slate-500">Desv. Estándar (σ)</div>
+      <div class="text-lg font-bold text-amber-700">{{ datos.descriptiva.desviacion }}d</div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-3">
+      <div class="text-[11px] text-slate-500">Percentil 75 (P75)</div>
+      <div class="text-lg font-bold text-slate-800">{{ datos.descriptiva.p75 }}d</div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-3">
+      <div class="text-[11px] text-slate-500">Percentil 90 (P90)</div>
+      <div class="text-lg font-bold text-rose-700">{{ datos.descriptiva.p90 }}d</div>
+    </div>
+    <div class="bg-white rounded-xl border border-slate-200 p-3">
+      <div class="text-[11px] text-slate-500">Máximo</div>
+      <div class="text-lg font-bold text-rose-800">{{ datos.descriptiva.maximo }}d</div>
+    </div>
+  </div>
+</div>
+
+<!-- Motor de Recomendaciones Estratégicas Automáticas -->
+<div class="mb-6">
+  <h2 class="text-lg font-bold text-slate-900 mb-3">Recomendaciones Estratégicas para la Toma de Decisiones</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+    {% for rec in datos.recomendaciones %}
+    <div class="bg-white rounded-2xl border p-4 shadow-sm
+      {% if rec.prioridad == 'Alta' %}border-l-4 border-l-rose-500 border-slate-200
+      {% elif rec.prioridad == 'Óptimo' %}border-l-4 border-l-emerald-500 border-slate-200
+      {% else %}border-l-4 border-l-amber-500 border-slate-200{% endif %}">
+      <div class="flex items-center justify-between gap-2 mb-1.5">
+        <span class="text-[11px] font-bold uppercase tracking-wide text-teal-700">{{ rec.categoria }}</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold
+          {% if rec.prioridad == 'Alta' %}bg-rose-100 text-rose-800
+          {% elif rec.prioridad == 'Óptimo' %}bg-emerald-100 text-emerald-800
+          {% else %}bg-amber-100 text-amber-800{% endif %}">
+          Prioridad {{ rec.prioridad }}
+        </span>
+      </div>
+      <div class="font-bold text-slate-900 text-sm mb-1">{{ rec.titulo }}</div>
+      <p class="text-xs text-slate-600 leading-relaxed">{{ rec.detalle }}</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- Gráficas Interactivas (6 paneles Chart.js) -->
+<div class="grid lg:grid-cols-12 gap-6 mb-6">
+  <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+    <h3 class="font-bold text-slate-900 text-sm mb-1">1. Tendencia Mensual: Días de Ausentismo vs. Valor a Recobrar</h3>
+    <p class="text-xs text-slate-500 mb-4">Permite detectar estacionalidad en el ausentismo y picos de flujo de caja por cobrar.</p>
+    <div class="h-64"><canvas id="chartTendencia"></canvas></div>
+  </div>
+  <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+    <h3 class="font-bold text-slate-900 text-sm mb-1">2. Cartera Financiera por Estado</h3>
+    <p class="text-xs text-slate-500 mb-4">Distribución del dinero según avance de recobro.</p>
+    <div class="h-64"><canvas id="chartEstados"></canvas></div>
+  </div>
+
+  <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+    <h3 class="font-bold text-slate-900 text-sm mb-1">3. Desempeño de Cartera por Entidad EPS / ARL</h3>
+    <p class="text-xs text-slate-500 mb-4">Comparativo entre valor recaudado, pendiente y rechazado por aseguradora.</p>
+    <div class="h-64"><canvas id="chartEntidades"></canvas></div>
+  </div>
+  <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+    <h3 class="font-bold text-slate-900 text-sm mb-1">4. Concentración de Días Perdidos por Área</h3>
+    <p class="text-xs text-slate-500 mb-4">Identifica las áreas operativas prioritarias para intervención preventiva.</p>
+    <div class="h-64"><canvas id="chartAreas"></canvas></div>
+  </div>
+
+  <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+    <h3 class="font-bold text-slate-900 text-sm mb-1">5. Ausentismo por Tipo de Contingencia</h3>
+    <p class="text-xs text-slate-500 mb-4">Días acumulados según origen común, laboral, tránsito o licencias.</p>
+    <div class="h-60"><canvas id="chartContingencia"></canvas></div>
+  </div>
+  <div class="lg:col-span-6 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+    <h3 class="font-bold text-slate-900 text-sm mb-1">6. Exposición Financiera según Nivel de Riesgo IA</h3>
+    <p class="text-xs text-slate-500 mb-4">Monto expuesto y cantidad de expedientes por categoría predictiva.</p>
+    <div class="h-60"><canvas id="chartRiesgoIA"></canvas></div>
+  </div>
+</div>
+
+<!-- Tablas Analíticas Detalladas -->
+<div class="grid lg:grid-cols-12 gap-6">
+  <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+    <h3 class="font-bold text-slate-900 text-sm mb-3">Matriz de Desempeño por Aseguradora (EPS / ARL)</h3>
+    <table class="w-full text-xs text-left">
+      <thead class="bg-slate-100 text-slate-600 uppercase">
+        <tr>
+          <th class="p-2">Entidad</th>
+          <th class="p-2">Casos</th>
+          <th class="p-2">Recaudado</th>
+          <th class="p-2">Pendiente</th>
+          <th class="p-2">Rechazado</th>
+          <th class="p-2">% Rechazo</th>
+          <th class="p-2">Riesgo IA</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y">
+        {% for e in datos.por_entidad %}
+        <tr>
+          <td class="p-2 font-semibold text-slate-900">{{ e.entidad }}</td>
+          <td class="p-2">{{ e.casos }}</td>
+          <td class="p-2 text-emerald-700 font-semibold">{{ e.pagado|cop }}</td>
+          <td class="p-2 text-amber-700">{{ e.pendiente|cop }}</td>
+          <td class="p-2 text-rose-700 font-semibold">{{ e.rechazado|cop }}</td>
+          <td class="p-2">{{ e.tasa_rechazo }}%</td>
+          <td class="p-2 font-bold text-teal-800">{{ e.riesgo_prom }}/100</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lg:col-span-5 space-y-6">
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+      <h3 class="font-bold text-slate-900 text-sm mb-3">Impacto por Área Organizacional</h3>
+      <table class="w-full text-xs text-left">
+        <thead class="bg-slate-100 text-slate-600 uppercase">
+          <tr>
+            <th class="p-2">Área</th>
+            <th class="p-2">Casos</th>
+            <th class="p-2">Días</th>
+            <th class="p-2">% Días</th>
+            <th class="p-2">Prom/Caso</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {% for a in datos.por_area %}
+          <tr>
+            <td class="p-2 font-semibold text-slate-900">{{ a.area }}</td>
+            <td class="p-2">{{ a.casos }}</td>
+            <td class="p-2 font-bold text-teal-700">{{ a.dias }}</td>
+            <td class="p-2">{{ a.participacion_dias }}%</td>
+            <td class="p-2">{{ a.promedio_dias }}d</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm overflow-x-auto">
+      <h3 class="font-bold text-slate-900 text-sm mb-3">Top Diagnósticos CIE-10</h3>
+      <table class="w-full text-xs text-left">
+        <thead class="bg-slate-100 text-slate-600 uppercase">
+          <tr>
+            <th class="p-2">CIE-10</th>
+            <th class="p-2">Casos</th>
+            <th class="p-2">Días</th>
+            <th class="p-2">Costo Total</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {% for c in datos.por_cie10 %}
+          <tr>
+            <td class="p-2 font-mono font-bold text-teal-700">{{ c.cie10 }}</td>
+            <td class="p-2">{{ c.casos }}</td>
+            <td class="p-2 font-semibold">{{ c.dias }}d</td>
+            <td class="p-2">{{ c.valor|cop }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+const G = {{ datos.graficas | tojson }};
+const fmtCOP = (v) => '$' + Math.round(v).toLocaleString('es-CO');
+
+// 1. Tendencia mensual (barras días + línea millones COP)
+new Chart(document.getElementById('chartTendencia'), {
+  type: 'bar',
+  data: {
+    labels: G.meses_labels,
+    datasets: [
+      {
+        label: 'Días perdidos',
+        data: G.meses_dias,
+        backgroundColor: 'rgba(13, 148, 136, 0.75)',
+        borderRadius: 6,
+        yAxisID: 'y',
+      },
+      {
+        label: 'Valor a recobrar (COP)',
+        data: G.meses_valor,
+        type: 'line',
+        borderColor: '#0f766e',
+        backgroundColor: '#0f766e',
+        tension: 0.3,
+        yAxisID: 'y1',
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true, title: { display: true, text: 'Días' } },
+      y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { callback: (v) => fmtCOP(v) } }
+    }
+  }
+});
+
+// 2. Cartera por estado (Donut)
+new Chart(document.getElementById('chartEstados'), {
+  type: 'doughnut',
+  data: {
+    labels: G.estados_labels,
+    datasets: [{
+      data: G.estados_valores,
+      backgroundColor: ['#10b981', '#06b6d4', '#f43f5e', '#94a3b8'],
+      borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom' },
+      tooltip: { callbacks: { label: (ctx) => `${ctx.label}: ${fmtCOP(ctx.raw)}` } }
+    }
+  }
+});
+
+// 3. Desempeño por Entidad (Barras apiladas)
+new Chart(document.getElementById('chartEntidades'), {
+  type: 'bar',
+  data: {
+    labels: G.entidades_labels,
+    datasets: [
+      { label: 'Recaudado', data: G.entidades_pagado, backgroundColor: '#10b981', borderRadius: 4 },
+      { label: 'Pendiente', data: G.entidades_pendiente, backgroundColor: '#f59e0b', borderRadius: 4 },
+      { label: 'Rechazado', data: G.entidades_rechazado, backgroundColor: '#f43f5e', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: { stacked: true },
+      y: { stacked: true, ticks: { callback: (v) => fmtCOP(v) } }
+    },
+    plugins: {
+      tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${fmtCOP(ctx.raw)}` } }
+    }
+  }
+});
+
+// 4. Días por Área (Barras horizontales)
+new Chart(document.getElementById('chartAreas'), {
+  type: 'bar',
+  data: {
+    labels: G.areas_labels,
+    datasets: [{
+      label: 'Días de ausentismo',
+      data: G.areas_dias,
+      backgroundColor: '#0d9488',
+      borderRadius: 6
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 5. Contingencias
+new Chart(document.getElementById('chartContingencia'), {
+  type: 'bar',
+  data: {
+    labels: G.cont_labels,
+    datasets: [{
+      label: 'Días perdidos',
+      data: G.cont_dias,
+      backgroundColor: ['#0d9488', '#10b981', '#f59e0b', '#06b6d4', '#6366f1', '#64748b'],
+      borderRadius: 6
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } }
+  }
+});
+
+// 6. Exposición por Nivel de Riesgo IA
+new Chart(document.getElementById('chartRiesgoIA'), {
+  type: 'bar',
+  data: {
+    labels: G.riesgo_labels,
+    datasets: [
+      {
+        label: 'Valor expuesto (COP)',
+        data: G.riesgo_valores,
+        backgroundColor: ['#10b981', '#f59e0b', '#f43f5e'],
+        borderRadius: 6,
+        yAxisID: 'y'
+      },
+      {
+        label: 'Cantidad de casos',
+        data: G.riesgo_counts,
+        type: 'line',
+        borderColor: '#334155',
+        backgroundColor: '#334155',
+        yAxisID: 'y1'
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      y: { beginAtZero: true, ticks: { callback: (v) => fmtCOP(v) } },
+      y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { stepSize: 1 } }
+    }
+  }
+});
+</script>
+{% endif %}
+{% endblock %}

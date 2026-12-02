@@ -9,6 +9,7 @@ from fastapi.responses import RedirectResponse, StreamingResponse
 from app.controllers.common import base_context, require_roles, set_flash, templates
 from app.models.Incapacidad import EstadoIncapacidad
 from app.models.SoporteDocumental import EstadoDocumento
+from app.services.AnaliticaEstadisticaService import AnaliticaEstadisticaService
 from app.services.CustodiaDocumentalService import CustodiaDocumentalService
 from app.services.NotificacionService import NotificacionService
 from database.db import get_connection, registrar_auditoria
@@ -430,4 +431,115 @@ def descargar_paquete_probatorio(request: Request, id_incapacidad: int):
         mem,
         media_type="application/zip",
         headers={"Content-Disposition": f"attachment; filename=paquete_probatorio_{inc['numero_caso']}.zip"},
+    )
+
+
+@router.get("/analitica")
+def tablero_analitica_estadistica(
+    request: Request,
+    entidad: str = "",
+    area: str = "",
+    contingencia: str = "",
+    estado: str = "",
+):
+    """Tablero estadístico exhaustivo para toma de decisiones gerenciales."""
+    user, redir = require_roles(
+        request,
+        [
+            "Auxiliar Admin. de Personal",
+            "Contabilidad / Tesorería",
+            "SG-SST",
+            "Cartera / Jurídica",
+        ],
+    )
+    if redir:
+        return redir
+
+    conn = get_connection()
+    try:
+        datos = AnaliticaEstadisticaService.construir_tablero(
+            conn,
+            filtro_entidad=entidad,
+            filtro_area=area,
+            filtro_contingencia=contingencia,
+            filtro_estado=estado,
+        )
+    finally:
+        conn.close()
+
+    ctx = base_context(request, user, "analitica")
+    ctx.update({
+        "datos": datos,
+        "filtro_entidad": entidad,
+        "filtro_area": area,
+        "filtro_contingencia": contingencia,
+        "filtro_estado": estado,
+    })
+    return templates.TemplateResponse(request, "contabilidad_sgsst/analitica_estadistica.html", ctx)
+
+
+@router.get("/analitica/exportar-csv")
+def exportar_analitica_csv(
+    request: Request,
+    entidad: str = "",
+    area: str = "",
+    contingencia: str = "",
+    estado: str = "",
+):
+    user, redir = require_roles(
+        request,
+        [
+            "Auxiliar Admin. de Personal",
+            "Contabilidad / Tesorería",
+            "SG-SST",
+            "Cartera / Jurídica",
+        ],
+    )
+    if redir:
+        return redir
+
+    conn = get_connection()
+    try:
+        query = """
+            SELECT i.numero_caso, i.fecha_inicio, i.fecha_fin, u.area, u.nombre_completo,
+                   e.nombre_eps_arl, i.tipo_contingencia, i.codigo_cie10, i.dias_totales,
+                   i.dias_acumulados, i.valor_empleador, i.valor_entidad, i.valor_liquidado,
+                   i.estado_actual, i.reporte_extemporaneo, i.puntaje_riesgo_ia, i.nivel_riesgo_ia
+            FROM incapacidades i
+            JOIN usuarios_roles u ON u.cedula = i.cedula_colaborador
+            JOIN entidades_salud e ON e.nit_entidad = i.nit_entidad
+            WHERE 1=1
+        """
+        params = []
+        if entidad.strip():
+            query += " AND i.nit_entidad = ?"
+            params.append(entidad.strip())
+        if area.strip():
+            query += " AND u.area = ?"
+            params.append(area.strip())
+        if contingencia.strip():
+            query += " AND i.tipo_contingencia = ?"
+            params.append(contingencia.strip())
+        if estado.strip():
+            query += " AND i.estado_actual = ?"
+            params.append(estado.strip())
+        query += " ORDER BY i.fecha_inicio DESC"
+        rows = conn.execute(query, params).fetchall()
+    finally:
+        conn.close()
+
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "Caso", "FechaInicio", "FechaFin", "Area", "Colaborador", "Entidad",
+        "Contingencia", "CIE10", "Dias", "Acumulados", "ValorEmpleador",
+        "ValorEntidad", "ValorTotal", "Estado", "Extemporaneo", "RiesgoIA", "NivelRiesgo"
+    ])
+    for r in rows:
+        writer.writerow(list(r))
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": f"attachment; filename=analitica_incapacidades_{date.today().isoformat()}.csv"},
     )

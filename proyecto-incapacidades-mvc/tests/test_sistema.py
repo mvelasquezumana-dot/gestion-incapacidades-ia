@@ -138,7 +138,7 @@ def test_flujo_web_completo_end_to_end():
         assert r_zip.status_code == 200
         assert r_zip.headers["content-type"] == "application/zip"
 
-        # 6. Verificar que Administrador SOLO accede a gestión de usuarios y NO a módulos clínicos
+        # 6. Verificar que Administrador SOLO accede a gestión de usuarios y NO a módulos clínicos ni analítica
         client.post("/login", data={"correo": "admin@empresa.co", "password": "Demo2026*"})
         r_adm = client.get("/admin/usuarios")
         assert r_adm.status_code == 200
@@ -149,3 +149,17 @@ def test_flujo_web_completo_end_to_end():
         r_den2 = client.get("/mis-incapacidades", follow_redirects=False)
         assert r_den2.status_code == 303
         assert r_den2.headers["location"] == "/admin/usuarios"
+        r_den3 = client.get("/analitica", follow_redirects=False)
+        assert r_den3.status_code == 303
+        assert r_den3.headers["location"] == "/admin/usuarios"
+
+        # 7. Verificar tablero de Analítica Estadística Avanzada (como SG-SST)
+        client.post("/login", data={"correo": "sgsst@empresa.co", "password": "Demo2026*"})
+        r_ana = client.get("/analitica")
+        assert r_ana.status_code == 200
+        assert "Estadística Descriptiva" in r_ana.text
+        assert "Recomendaciones Estratégicas" in r_ana.text
+        assert "CU-" not in r_ana.text and "RN-" not in r_ana.text
+        r_acsv = client.get("/analitica/exportar-csv")
+        assert r_acsv.status_code == 200
+        assert "Caso,FechaInicio" in r_acsv.text

@@ -6,9 +6,14 @@
     <h1 class="text-2xl font-bold text-slate-900">Informe Mensual Estadístico SG-SST</h1>
     <p class="text-sm text-slate-500">Ventana legal de entrega: primeros 3 días hábiles del mes (límite mes actual: <strong>{{ fecha_limite_sgsst }}</strong>).</p>
   </div>
-  <a href="/sgsst/reporte/exportar-csv" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
-    ⬇ Descargar Informe CSV
-  </a>
+  <div class="flex flex-wrap gap-2">
+    <a href="/analitica" class="bg-white hover:bg-teal-50 text-teal-700 border border-teal-300 text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+      Ver Analítica Estadística Avanzada →
+    </a>
+    <a href="/sgsst/reporte/exportar-csv" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">
+      ⬇ Descargar Informe CSV
+    </a>
+  </div>
 </div>
 
 <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">

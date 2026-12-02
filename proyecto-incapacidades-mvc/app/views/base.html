@@ -41,6 +41,9 @@
           {% if user.rol in ['SG-SST', 'Auxiliar Admin. de Personal', 'Contabilidad / Tesorería'] %}
             <a href="/sgsst/reporte" class="px-3 py-1.5 rounded-lg transition {% if active_nav=='sgsst' %}bg-teal-50 text-teal-800 border border-teal-200 font-semibold{% else %}text-slate-600 hover:bg-slate-100{% endif %}">SG-SST</a>
           {% endif %}
+          {% if user.rol in ['Auxiliar Admin. de Personal', 'Contabilidad / Tesorería', 'SG-SST', 'Cartera / Jurídica'] %}
+            <a href="/analitica" class="px-3 py-1.5 rounded-lg transition {% if active_nav=='analitica' %}bg-teal-50 text-teal-800 border border-teal-200 font-semibold{% else %}text-slate-600 hover:bg-slate-100{% endif %}">Analítica</a>
+          {% endif %}
           {% if user.rol in ['Cartera / Jurídica', 'Auxiliar Admin. de Personal'] %}
             <a href="/juridica/cartera" class="px-3 py-1.5 rounded-lg transition {% if active_nav=='juridica' %}bg-teal-50 text-teal-800 border border-teal-200 font-semibold{% else %}text-slate-600 hover:bg-slate-100{% endif %}">Jurídica</a>
           {% endif %}

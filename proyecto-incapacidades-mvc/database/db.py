@@ -70,6 +70,10 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
         ("1000000006", "Andrés Felipe Mejía", "sgsst@empresa.co", "SG-SST", "Coordinador SG-SST", 3_600_000, RolSistema.SGSST.value),
         ("1000000007", "Valentina Ospina", "juridica@empresa.co", "Cartera y Jurídica", "Abogada de Cartera", 4_200_000, RolSistema.CARTERA_JURIDICA.value),
         ("1088234567", "Carlos Alberto Patiño", "c.patino@empresa.co", "Logística", "Conductor Logístico", 2_200_000, RolSistema.COLABORADOR.value),
+        ("1088345678", "Diana Marcela Cardona", "d.cardona@empresa.co", "Producción", "Supervisora de Planta", 3_100_000, RolSistema.COLABORADOR.value),
+        ("1088456789", "Julián Esteban Morales", "j.morales@empresa.co", "Comercial", "Asesor Comercial", 2_900_000, RolSistema.COLABORADOR.value),
+        ("1088567890", "Paula Andrea Restrepo", "p.restrepo@empresa.co", "Producción", "Operaria de Calidad", 1_850_000, RolSistema.COLABORADOR.value),
+        ("1088678901", "Santiago Ríos Arango", "s.rios@empresa.co", "Logística", "Auxiliar de Bodega", 1_750_000, RolSistema.COLABORADOR.value),
     ]
     conn.executemany(
         """
@@ -222,7 +226,7 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
         ),
     )
 
-    # Notificación inicial de alerta RN-08
+    # Notificación inicial de alerta por incapacidad prolongada
     conn.execute(
         """
         INSERT INTO notificaciones (destinatario_rol, id_incapacidad, tipo_alerta, mensaje)
@@ -230,5 +234,71 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
                 'IMPORTANTE (135 días): Solicitar Concepto de Rehabilitación ante EPS Sanitas para caso INC-2026-0004.')
         """
     )
+
+    # Histórico realista adicional (últimos 6 meses) para análisis estadístico exhaustivo
+    # Tuplas: (num, cedula, ibc, nit, cont, cie10, dias_atras_ini, duracion, prorroga, acum, estado, extemp, riesgo, nivel, prio, radicado)
+    historicos = [
+        ("INC-2026-0005", "1088345678", 3_100_000, "800130907-4", "Enfermedad General", "M54.5", 165, 8, 0, 8, "Pagada", 0, 18.0, "Bajo", 32.0, "RAD-SURA-10112"),
+        ("INC-2026-0006", "1088678901", 1_750_000, "860002183-9", "Accidente de Trabajo/ARL", "S61.0", 152, 12, 0, 12, "Pagada", 0, 14.5, "Bajo", 44.0, "RAD-ARLS-20314"),
+        ("INC-2026-0007", "1088567890", 1_850_000, "900156264-2", "Enfermedad General", "J06.9", 140, 5, 0, 5, "Pagada", 0, 29.0, "Bajo", 38.0, "RAD-NEPS-44108"),
+        ("INC-2026-0008", "1088456789", 2_900_000, "800251440-6", "Enfermedad General", "A09", 128, 4, 0, 4, "Pagada", 0, 21.0, "Bajo", 30.0, "RAD-SAN-55210"),
+        ("INC-2026-0009", "1088234567", 2_200_000, "800140949-6", "Enfermedad General", "M54.5", 118, 15, 1, 30, "Pagada", 1, 46.5, "Medio", 61.0, "RAD-ST-66120"),
+        ("INC-2026-0010", "1088345678", 3_100_000, "800130907-4", "Maternidad", "O80", 110, 126, 0, 126, "Pagada", 0, 12.0, "Bajo", 88.0, "RAD-SURA-70001"),
+        ("INC-2026-0011", "1088678901", 1_750_000, "805001157-2", "Enfermedad General", "K29.7", 98, 6, 0, 6, "Pagada", 0, 31.0, "Bajo", 41.0, "RAD-SOS-71204"),
+        ("INC-2026-0012", "1000000002", 2_800_000, "900156264-2", "Enfermedad General", "J06.9", 88, 7, 0, 7, "Pagada", 0, 27.5, "Bajo", 45.0, "RAD-NEPS-75901"),
+        ("INC-2026-0013", "1088567890", 1_850_000, "860011153-6", "Accidente de Trabajo/ARL", "S93.4", 76, 18, 0, 18, "Pagada", 0, 19.0, "Bajo", 55.0, "RAD-POS-80115"),
+        ("INC-2026-0014", "1088456789", 2_900_000, "800140949-6", "Paternidad", "Z76.3", 68, 14, 0, 14, "Pagada", 0, 15.0, "Bajo", 52.0, "RAD-ST-81904"),
+        ("INC-2026-0015", "1088234567", 2_200_000, "817000248-3", "Enfermedad General", "M51.1", 60, 20, 1, 50, "Rechazada", 1, 74.0, "Alto", 84.5, "RAD-ASMET-84502"),
+        ("INC-2026-0016", "1088678901", 1_750_000, "900156264-2", "Accidente de Tránsito", "S82.2", 52, 25, 0, 25, "Cobrada", 0, 62.0, "Medio", 78.0, "RAD-NEPS-88120"),
+        ("INC-2026-0017", "1000000003", 1_900_000, "800130907-4", "Luto", "Z63.4", 45, 5, 0, 5, "Pagada", 0, 10.0, "Bajo", 20.0, "RAD-INT-00017"),
+        ("INC-2026-0018", "1088567890", 1_850_000, "805001157-2", "Enfermedad General", "F32.1", 38, 15, 0, 15, "Cobrada", 0, 44.0, "Medio", 64.0, "RAD-SOS-91220"),
+        ("INC-2026-0019", "1088345678", 3_100_000, "800251440-6", "Enfermedad General", "M54.5", 30, 10, 0, 10, "Pagada", 0, 22.0, "Bajo", 49.0, "RAD-SAN-93410"),
+        ("INC-2026-0020", "1088456789", 2_900_000, "900156264-2", "Enfermedad General", "J06.9", 18, 9, 0, 9, "Cobrada", 1, 58.5, "Medio", 66.0, "RAD-NEPS-96102"),
+        ("INC-2026-0021", "1088678901", 1_750_000, "860002183-9", "Accidente de Trabajo/ARL", "S61.0", 12, 14, 0, 14, "Cobrada", 0, 16.0, "Bajo", 53.0, "RAD-ARLS-98114"),
+        ("INC-2026-0022", "1088567890", 1_850_000, "817000248-3", "Enfermedad General", "M54.5", 6, 12, 1, 27, "Transcrita", 1, 69.0, "Alto", 72.0, None),
+    ]
+
+    for (num, ced, ibc, nit, cont, cie10, atras, dur, pror, acum, est, extemp, riesgo, nivel, prio, rad) in historicos:
+        f_ini = hoy - timedelta(days=atras)
+        f_fin = f_ini + timedelta(days=dur - 1)
+        prev_d = max(0, acum - dur) if pror else 0
+        liq = LiquidadorIBCService.calcular(ibc, cont, dur, prev_d)
+        f_rad = (f_ini + timedelta(days=3)).isoformat() if rad else None
+        alerta_txt = (
+            "Riesgo elevado por tasa histórica de glosa y/o reporte extemporáneo."
+            if nivel == "Alto"
+            else ("Seguimiento recomendado de vigencia y cartera." if nivel == "Medio" else "Documentación y plazos consistentes.")
+        )
+        causal = "Glosa administrativa por inconsistencia en formato de radicación." if est == "Rechazada" else None
+        cur_h = conn.execute(
+            """
+            INSERT INTO incapacidades (
+                numero_caso, cedula_colaborador, nit_entidad, tipo_contingencia, codigo_cie10,
+                fecha_expedicion, fecha_inicio, fecha_fin, dias_totales, es_prorroga, dias_acumulados,
+                ibc_base, valor_liquidado, valor_empleador, valor_entidad, estado_actual,
+                reporte_extemporaneo, numero_radicado, fecha_radicacion,
+                puntaje_riesgo_ia, nivel_riesgo_ia, prioridad_cobro_ia, alertas_ia,
+                causal_rechazo, rechazo_subsanable, cobros_persuasivos, observaciones, creado_por
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 4)
+            """,
+            (
+                num, ced, nit, cont, cie10, f_ini.isoformat(), f_ini.isoformat(), f_fin.isoformat(),
+                dur, pror, acum, ibc, liq.valor_total, liq.valor_empleador, liq.valor_entidad,
+                est, extemp, rad, f_rad, riesgo, nivel, prio, alerta_txt,
+                causal, 1 if est == "Rechazada" else None, 1 if est == "Rechazada" else 0,
+                f"Registro histórico para análisis operativo y financiero ({est}).",
+            ),
+        )
+        if est == "Pagada" and liq.valor_entidad > 0:
+            ent_name = conn.execute("SELECT nombre_eps_arl FROM entidades_salud WHERE nit_entidad = ?", (nit,)).fetchone()[0]
+            conn.execute(
+                """
+                INSERT INTO conciliaciones_pagos (
+                    id_incapacidad, cedula_colaborador, dias_consignados, valor_consignado,
+                    fecha_pago, entidad_pagadora, estado_cartera, observaciones, registrado_por
+                ) VALUES (?, ?, ?, ?, ?, ?, 'Conciliado', 'Cruce contable histórico conciliado', 5)
+                """,
+                (cur_h.lastrowid, ced, dur, liq.valor_entidad, (f_ini + timedelta(days=25)).isoformat(), ent_name),
+            )
 
     registrar_auditoria(conn, "sistema@empresa.co", "Sistema", "SEED_INICIAL", "base_datos", "ALL", "Datos demo iniciales cargados.")
