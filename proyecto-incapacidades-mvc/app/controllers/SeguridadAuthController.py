@@ -172,8 +172,19 @@ def cambiar_estado_usuario(request: Request, id_usuario: int, nuevo_estado: str 
     user, redir = require_roles(request, ["Administrador"])
     if redir:
         return redir
+    if id_usuario == user["id_usuario"] and nuevo_estado != "Activo":
+        set_flash(request, "error", "No puedes inactivar tu propia cuenta de Administrador mientras tienes la sesión abierta.")
+        return RedirectResponse(url="/admin/usuarios", status_code=303)
     conn = get_connection()
     try:
+        if nuevo_estado != "Activo":
+            objetivo = conn.execute("SELECT rol_asignado FROM usuarios_roles WHERE id_usuario = ?", (id_usuario,)).fetchone()
+            admins_activos = conn.execute(
+                "SELECT COUNT(*) FROM usuarios_roles WHERE rol_asignado = 'Administrador' AND estado_cuenta = 'Activo'"
+            ).fetchone()[0]
+            if objetivo and objetivo["rol_asignado"] == "Administrador" and admins_activos <= 1:
+                set_flash(request, "error", "Debe permanecer al menos un Administrador activo en la plataforma.")
+                return RedirectResponse(url="/admin/usuarios", status_code=303)
         conn.execute(
             "UPDATE usuarios_roles SET estado_cuenta = ?, intentos_fallidos = 0 WHERE id_usuario = ?",
             (nuevo_estado, id_usuario),
@@ -196,6 +207,13 @@ def cambiar_rol_usuario(request: Request, id_usuario: int, nuevo_rol: str = Form
         return RedirectResponse(url="/admin/usuarios", status_code=303)
     conn = get_connection()
     try:
+        if id_usuario == user["id_usuario"] and nuevo_rol != "Administrador":
+            admins_activos = conn.execute(
+                "SELECT COUNT(*) FROM usuarios_roles WHERE rol_asignado = 'Administrador' AND estado_cuenta = 'Activo'"
+            ).fetchone()[0]
+            if admins_activos <= 1:
+                set_flash(request, "error", "No puedes quitar el rol de Administrador al único administrador activo.")
+                return RedirectResponse(url="/admin/usuarios", status_code=303)
         conn.execute("UPDATE usuarios_roles SET rol_asignado = ? WHERE id_usuario = ?", (nuevo_rol, id_usuario))
         registrar_auditoria(conn, user["correo"], user["rol"], "CAMBIO_ROL", "usuarios_roles", id_usuario, f"Nuevo rol: {nuevo_rol}")
         conn.commit()

@@ -96,12 +96,16 @@
               </span>
             </td>
             <td class="p-2">
+              {% if u.id_usuario == user.id_usuario %}
+                <span class="text-slate-400 italic">Sesión actual</span>
+              {% else %}
               <form method="post" action="/admin/usuarios/{{ u.id_usuario }}/estado">
                 <input type="hidden" name="nuevo_estado" value="{% if u.estado_cuenta == 'Activo' %}Inactivo{% else %}Activo{% endif %}" />
                 <button class="text-blue-700 hover:underline font-medium">
                   {% if u.estado_cuenta == 'Activo' %}Inactivar{% else %}Activar{% endif %}
                 </button>
               </form>
+              {% endif %}
             </td>
           </tr>
           {% endfor %}
