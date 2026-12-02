@@ -3,8 +3,8 @@
 {% block content %}
 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
   <div>
-    <h1 class="text-2xl font-bold text-slate-900">Analítica Estadística y Soporte a Decisiones</h1>
-    <p class="text-sm text-slate-500">Análisis descriptivo, financiero, epidemiológico y predictivo sobre el ausentismo y la recuperación de cartera ante EPS y ARL.</p>
+    <h1 class="text-2xl font-bold text-slate-900">Analítica Estadística — Club Campestre de Pereira (A y B)</h1>
+    <p class="text-sm text-slate-500">Análisis descriptivo, financiero, epidemiológico y predictivo enfocado en Alimentos y Bebidas (Cocina, Servicio y Mesa, Bar Hoyo 19 y Banquetes).</p>
   </div>
   <div class="flex flex-wrap gap-2 print:hidden">
     <a href="/analitica/exportar-csv?entidad={{ filtro_entidad }}&area={{ filtro_area }}&contingencia={{ filtro_contingencia }}&estado={{ filtro_estado }}"
@@ -281,7 +281,10 @@
         <tbody class="divide-y">
           {% for c in datos.por_cie10 %}
           <tr>
-            <td class="p-2 font-mono font-bold text-teal-700">{{ c.cie10 }}</td>
+            <td class="p-2">
+              <span class="font-mono font-bold text-teal-700">{{ c.cie10 }}</span>
+              <div class="text-[11px] text-slate-500">{{ c.descripcion }}</div>
+            </td>
             <td class="p-2">{{ c.casos }}</td>
             <td class="p-2 font-semibold">{{ c.dias }}d</td>
             <td class="p-2">{{ c.valor|cop }}</td>

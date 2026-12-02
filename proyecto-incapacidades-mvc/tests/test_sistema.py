@@ -33,13 +33,13 @@ def test_liquidador_ibc_tramos_y_piso_smlmv():
 def test_custodia_aes256_y_purga_epicrisis():
     custodia = CustodiaDocumentalService()
     contenido = b"%PDF-1.4 Historia Clinica Confidencial de Prueba"
-    ruta = custodia.guardar_cifrado("INC-TEST-9999", "Epicrisis / Historia Clínica", "epi.pdf", contenido)
+    ruta = custodia.guardar_cifrado("CCP-TEST-9999", "Epicrisis / Historia Clínica", "epi.pdf", contenido)
 
     # Descifrado debe coincidir exactamente con el original
     assert custodia.leer_descifrado(ruta) == contenido
 
     # Purga RN-10 debe eliminar el archivo físico y generar acta JSON
-    acta = custodia.purgar_historia_clinica(ruta, "INC-TEST-9999", 999, "contabilidad@empresa.co")
+    acta = custodia.purgar_historia_clinica(ruta, "CCP-TEST-9999", 999, "contabilidad@clubcampestrepereira.com")
     base = Path(__file__).resolve().parents[1]
     assert not (base / ruta).exists()
     assert (base / acta).exists()
@@ -88,12 +88,12 @@ def test_umbrales_rn08():
 def test_flujo_web_completo_end_to_end():
     init_db(seed=True)
     with TestClient(app) as client:
-        # 1. Login como Colaborador (CU-10)
-        r = client.post("/login", data={"correo": "colaborador@empresa.co", "password": "Demo2026*"}, follow_redirects=False)
+        # 1. Login como Colaborador (Chef de Partida A y B)
+        r = client.post("/login", data={"correo": "colaborador@clubcampestrepereira.com", "password": "Demo2026*"}, follow_redirects=False)
         assert r.status_code == 303
         assert r.headers["location"] == "/mis-incapacidades"
 
-        # 2. Reportar incapacidad con certificado y epicrisis (CU-02)
+        # 2. Reportar incapacidad con certificado y epicrisis
         hoy = date.today().isoformat()
         r_rep = client.post(
             "/reportar",
@@ -101,12 +101,12 @@ def test_flujo_web_completo_end_to_end():
                 "cedula_colaborador": "1000000002",
                 "nit_entidad": "800130907-4",
                 "tipo_contingencia": "Enfermedad General",
-                "codigo_cie10": "J00",
+                "codigo_cie10": "J06.9",
                 "fecha_expedicion": hoy,
                 "fecha_inicio": hoy,
                 "dias_totales": "4",
                 "es_prorroga": "0",
-                "observaciones": "Prueba automatizada E2E",
+                "observaciones": "Prueba automatizada E2E Club Campestre",
             },
             files={
                 "certificado": ("cert.pdf", b"%PDF-1.4 cert test", "application/pdf"),
@@ -118,28 +118,28 @@ def test_flujo_web_completo_end_to_end():
         assert "Transcrita" in r_rep.text
 
         # 3. Login como Auxiliar Admin. de Personal y consultar verificación + tablero IA + monitoreo
-        client.post("/login", data={"correo": "auxiliar@empresa.co", "password": "Demo2026*"})
+        client.post("/login", data={"correo": "auxiliar@clubcampestrepereira.com", "password": "Demo2026*"})
         assert client.get("/gestion/verificacion").status_code == 200
         assert client.get("/gestion/radicacion").status_code == 200
         assert client.get("/gestion/tablero-ia").status_code == 200
         assert client.get("/gestion/monitoreo-largas").status_code == 200
 
         # 4. Login como Contabilidad y verificar panel + SG-SST CSV
-        client.post("/login", data={"correo": "contabilidad@empresa.co", "password": "Demo2026*"})
+        client.post("/login", data={"correo": "contabilidad@clubcampestrepereira.com", "password": "Demo2026*"})
         assert client.get("/contabilidad/conciliacion").status_code == 200
         r_csv = client.get("/sgsst/reporte/exportar-csv")
         assert r_csv.status_code == 200
         assert "NumeroCaso,Cedula" in r_csv.text
 
-        # 5. Login como Cartera / Jurídica y descargar paquete probatorio ZIP (CU-09)
-        client.post("/login", data={"correo": "juridica@empresa.co", "password": "Demo2026*"})
+        # 5. Login como Cartera / Jurídica y descargar paquete probatorio ZIP
+        client.post("/login", data={"correo": "juridica@clubcampestrepereira.com", "password": "Demo2026*"})
         assert client.get("/juridica/cartera").status_code == 200
         r_zip = client.get("/juridica/cartera/3/paquete-zip")
         assert r_zip.status_code == 200
         assert r_zip.headers["content-type"] == "application/zip"
 
         # 6. Verificar que Administrador SOLO accede a gestión de usuarios y NO a módulos clínicos ni analítica
-        client.post("/login", data={"correo": "admin@empresa.co", "password": "Demo2026*"})
+        client.post("/login", data={"correo": "admin@clubcampestrepereira.com", "password": "Demo2026*"})
         r_adm = client.get("/admin/usuarios")
         assert r_adm.status_code == 200
         assert "CU-" not in r_adm.text and "RN-" not in r_adm.text
@@ -154,9 +154,10 @@ def test_flujo_web_completo_end_to_end():
         assert r_den3.headers["location"] == "/admin/usuarios"
 
         # 7. Verificar tablero de Analítica Estadística Avanzada (como SG-SST)
-        client.post("/login", data={"correo": "sgsst@empresa.co", "password": "Demo2026*"})
+        client.post("/login", data={"correo": "sgsst@clubcampestrepereira.com", "password": "Demo2026*"})
         r_ana = client.get("/analitica")
         assert r_ana.status_code == 200
+        assert "Club Campestre de Pereira" in r_ana.text
         assert "Estadística Descriptiva" in r_ana.text
         assert "Recomendaciones Estratégicas" in r_ana.text
         assert "CU-" not in r_ana.text and "RN-" not in r_ana.text

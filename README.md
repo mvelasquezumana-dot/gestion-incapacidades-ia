@@ -65,16 +65,16 @@ Luego abre tu navegador en **http://127.0.0.1:8080**.
 
 ---
 
-## Usuarios de prueba (clave para todos: `Demo2026*`)
+## Usuarios de prueba — Club Campestre de Pereira (clave: `Demo2026*`)
 
-En la pantalla de login hay botones de un clic para probar cualquiera de los 7 roles:
+Caso de estudio enfocado en el área de **Alimentos y Bebidas (A y B)**: Cocina Caliente y Fría, Servicio y Mesa, Bar Hoyo 19 y Eventos y Banquetes. En la pantalla de login hay botones de un clic resaltando los 4 perfiles clave para la exposición:
 
 | Rol | Correo | Módulos principales |
 |---|---|---|
-| Administrador | `admin@empresa.co` | `CU-01` Usuarios/Roles, Auditoría, todos los módulos |
-| Colaborador | `colaborador@empresa.co` | `CU-02` Reportar, `CU-03` Historial y Subsanación |
-| Recepcionista | `recepcion@empresa.co` | `CU-02` Reporte presencial para colaboradores |
-| Auxiliar Admin. de Personal | `auxiliar@empresa.co` | `CU-04` Verificación, `CU-05/06` Radicación/Cobro, `CU-08` Largas, `CU-11/12` IA |
-| Contabilidad / Tesorería | `contabilidad@empresa.co` | `CU-07` Conciliación contable y purga automática `RN-10` |
-| SG-SST | `sgsst@empresa.co` | `CU-07` Informe mensual estadístico de ausentismo (`RN-09`) y CSV |
-| Cartera / Jurídica | `juridica@empresa.co` | `CU-09` Derecho de Petición, Tutela y Paquete Probatorio ZIP |
+| ★ Colaborador (Chef de Partida A y B) | `colaborador@clubcampestrepereira.com` | Reportar incapacidad, Historial y Subsanación |
+| ★ Auxiliar Admin. de Personal | `auxiliar@clubcampestrepereira.com` | Verificación con IA, Radicación/Cobro, Tablero IA, Largas y Analítica |
+| ★ Contabilidad / Tesorería | `contabilidad@clubcampestrepereira.com` | Conciliación contable, purga de Epicrisis y Analítica |
+| ★ Administrador | `admin@clubcampestrepereira.com` | Gestión exclusiva de cuentas de usuario, roles y auditoría |
+| Recepcionista | `recepcion@clubcampestrepereira.com` | Reporte presencial para colaboradores |
+| SG-SST | `sgsst@clubcampestrepereira.com` | Informe mensual estadístico, Analítica Avanzada y CSV |
+| Cartera / Jurídica | `juridica@clubcampestrepereira.com` | Derecho de Petición, Tutela, Analítica y Paquete Probatorio ZIP |

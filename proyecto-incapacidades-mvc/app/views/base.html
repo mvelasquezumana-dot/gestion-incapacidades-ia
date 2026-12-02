@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{% block title %}Gestión de Incapacidades y Licencias con IA{% endblock %}</title>
+  <title>{% block title %}Club Campestre de Pereira — Gestión de Incapacidades y Licencias{% endblock %}</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
@@ -11,9 +11,9 @@
   <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">IA</div>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center font-bold text-xs shadow-sm">CCP</div>
         <div>
-          <div class="font-bold text-slate-900 leading-tight">Gestión de Incapacidades y Licencias</div>
+          <div class="font-bold text-slate-900 leading-tight">Club Campestre de Pereira <span class="text-xs font-medium text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full ml-1">Alimentos y Bebidas (A y B)</span></div>
           <div class="text-xs text-slate-500">{{ user.nombre }} · <span class="font-semibold text-teal-700">{{ user.rol }}</span></div>
         </div>
       </div>
@@ -67,7 +67,7 @@
   </main>
 
   <footer class="border-t border-slate-200 bg-white text-center text-xs text-slate-500 py-3">
-    Sistema de Gestión de Incapacidades y Licencias con IA · Universidad Tecnológica de Pereira (UTP) · Ley 1581 de 2012
+    Club Campestre de Pereira · Gestión de Incapacidades y Licencias (Alimentos y Bebidas — A y B) · Ley 1581 de 2012
   </footer>
 </body>
 </html>

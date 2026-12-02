@@ -10,6 +10,23 @@ from collections import defaultdict
 from typing import Any
 
 
+CIE10_CATALOGO = {
+    "T23.2": "Quemadura 2° grado mano/muñeca (Cocina)",
+    "S61.0": "Herida cortante de dedo (Preparación)",
+    "M54.5": "Lumbago no especificado (Carga/Montaje)",
+    "M51.1": "Trastorno de disco lumbar",
+    "M75.1": "Síndrome de manguito rotador (Bandejas)",
+    "S93.4": "Esguince de tobillo (Piso húmedo)",
+    "J06.9": "Infección respiratoria aguda (Cuarto frío)",
+    "A09": "Gastroenteritis (Manipulación alimentos)",
+    "K29.7": "Gastritis aguda",
+    "S82.2": "Fractura de tibia (Tránsito)",
+    "O80": "Parto único espontáneo (Maternidad)",
+    "Z76.3": "Licencia de paternidad",
+    "Z63.4": "Licencia por luto",
+}
+
+
 def _percentil(valores: list[float], p: float) -> float:
     if not valores:
         return 0.0
@@ -190,10 +207,11 @@ class AnaliticaEstadisticaService:
         por_contingencia = sorted(cont_map.values(), key=lambda x: x["dias"], reverse=True)
 
         # 8. Top diagnósticos CIE-10
-        cie_map: dict[str, dict[str, Any]] = defaultdict(lambda: {"cie10": "", "casos": 0, "dias": 0, "valor": 0.0})
+        cie_map: dict[str, dict[str, Any]] = defaultdict(lambda: {"cie10": "", "descripcion": "", "casos": 0, "dias": 0, "valor": 0.0})
         for r in rows:
             code = r["codigo_cie10"]
             cie_map[code]["cie10"] = code
+            cie_map[code]["descripcion"] = CIE10_CATALOGO.get(code, "Diagnóstico clínico registrado")
             cie_map[code]["casos"] += 1
             cie_map[code]["dias"] += int(r["dias_totales"])
             cie_map[code]["valor"] += float(r["valor_liquidado"] or 0)
@@ -271,14 +289,16 @@ class AnaliticaEstadisticaService:
             })
 
         if por_cie10:
-            top_cie = por_cie10[0]
+            # Priorizar el diagnóstico clínico/laboral de mayor impacto excluyendo maternidad (O80) si existen otros
+            clinicos = [c for c in por_cie10 if c["cie10"] not in ("O80", "Z76.3", "Z63.4")]
+            top_cie = clinicos[0] if clinicos else por_cie10[0]
             recomendaciones.append({
-                "categoria": "Vigilancia Epidemiológica",
+                "categoria": "Vigilancia Epidemiológica A y B",
                 "prioridad": "Media",
-                "titulo": f"Diagnóstico predominante: {top_cie['cie10']} ({top_cie['dias']} días perdidos)",
+                "titulo": f"Diagnóstico clínico predominante: {top_cie['cie10']} — {top_cie['descripcion']}",
                 "detalle": (
-                    f"El código CIE-10 {top_cie['cie10']} suma {top_cie['casos']} episodio(s) y {top_cie['dias']} días de ausentismo. "
-                    f"Incluir este diagnóstico como indicador prioritario en el próximo informe mensual para SG-SST."
+                    f"El diagnóstico {top_cie['cie10']} ({top_cie['descripcion']}) acumula {top_cie['casos']} episodio(s) y {top_cie['dias']} días de ausentismo. "
+                    f"Reforzar protocolos de seguridad ocupacional en Alimentos y Bebidas (EPP térmico/anticorte, pausas ergonómicas y control de temperatura)."
                 ),
             })
 

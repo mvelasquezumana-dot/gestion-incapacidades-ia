@@ -141,9 +141,9 @@ async def radicar_reporte(
             valor_liquidado=liq.valor_entidad,
         )
 
-        # Generar número de caso único
+        # Generar número de caso único (Club Campestre de Pereira)
         seq = conn.execute("SELECT COALESCE(MAX(id_incapacidad), 0) + 1 FROM incapacidades").fetchone()[0]
-        numero_caso = f"INC-{date.today().year}-{seq:04d}"
+        numero_caso = f"CCP-{date.today().year}-{seq:04d}"
 
         cur = conn.execute(
             """
