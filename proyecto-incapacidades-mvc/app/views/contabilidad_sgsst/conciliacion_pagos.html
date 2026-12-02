@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Conciliación Contable y Purga RN-10 (CU-07){% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-slate-900">Conciliación Contable Mensual y Depuración RN-10 (CU-07)</h1>
+  <p class="text-sm text-slate-500">Al conciliar un pago ('Pagada'), los certificados se archivan en Gestión Documental y la Epicrisis/Historia Clínica se destruye automáticamente (Ley 1581 de 2012).</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-6">
+  <div class="bg-white rounded-xl border p-5 shadow-sm">
+    <h2 class="font-semibold text-slate-900 mb-3">Registrar Consignación EPS / ARL</h2>
+    <form method="post" action="/contabilidad/conciliacion" class="space-y-3 text-sm">
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">Cédula del colaborador</label>
+        <input id="c_ced" name="cedula_colaborador" required class="w-full border rounded-lg px-3 py-2" placeholder="1088234567" />
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Días pagados</label>
+          <input id="c_dias" name="dias_consignados" type="number" min="1" required class="w-full border rounded-lg px-3 py-2" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">Valor consignado (COP)</label>
+          <input id="c_val" name="valor_consignado" type="number" step="1" required class="w-full border rounded-lg px-3 py-2" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">Entidad pagadora</label>
+        <input id="c_ent" name="entidad_pagadora" required class="w-full border rounded-lg px-3 py-2" placeholder="Nueva EPS" />
+      </div>
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">Fecha de pago</label>
+        <input name="fecha_pago" type="date" value="{{ hoy }}" required class="w-full border rounded-lg px-3 py-2" />
+      </div>
+      <button class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg">
+        Ejecutar Cruce Contable y Purga RN-10
+      </button>
+    </form>
+  </div>
+
+  <div class="lg:col-span-2 space-y-6">
+    <div class="bg-white rounded-xl border p-5 shadow-sm overflow-x-auto">
+      <h2 class="font-semibold text-slate-900 mb-3">Incapacidades 'Cobradas' Pendientes de Pago</h2>
+      {% if not cobradas %}
+        <p class="text-xs text-slate-500">No hay incapacidades en estado 'Cobrada' pendientes de conciliación.</p>
+      {% else %}
+      <table class="w-full text-xs text-left">
+        <thead class="bg-slate-100 text-slate-600 uppercase">
+          <tr>
+            <th class="p-2">Caso</th>
+            <th class="p-2">Cédula / Colaborador</th>
+            <th class="p-2">Entidad</th>
+            <th class="p-2">Días</th>
+            <th class="p-2">Valor Esperado</th>
+            <th class="p-2">Acción</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {% for c in cobradas %}
+          <tr>
+            <td class="p-2 font-mono font-bold">{{ c.numero_caso }}</td>
+            <td class="p-2">{{ c.cedula_colaborador }} · {{ c.nombre_completo }}</td>
+            <td class="p-2">{{ c.nombre_eps_arl }}</td>
+            <td class="p-2">{{ c.dias_totales }}</td>
+            <td class="p-2 font-bold text-emerald-700">{{ c.valor_entidad|cop }}</td>
+            <td class="p-2">
+              <button type="button" onclick="precargar('{{ c.cedula_colaborador }}', {{ c.dias_totales }}, {{ c.valor_entidad|round(0)|int }}, '{{ c.nombre_eps_arl }}')"
+                class="text-blue-700 hover:underline font-medium">Precargar</button>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% endif %}
+    </div>
+
+    <div class="bg-white rounded-xl border p-5 shadow-sm overflow-x-auto">
+      <h2 class="font-semibold text-slate-900 mb-3">Actas Digitales de Destrucción de Epicrisis (RN-10 · Ley 1581)</h2>
+      {% if not actas_purga %}
+        <p class="text-xs text-slate-500">Aún no se han ejecutado purgas documentales. Concilia un caso con Epicrisis para generar su acta digital.</p>
+      {% else %}
+      <ul class="text-xs space-y-1.5">
+        {% for a in actas_purga %}
+        <li class="bg-slate-50 border rounded px-3 py-2 flex justify-between">
+          <span><strong>{{ a.numero_caso }}</strong> · {{ a.tipo_documento }} — <span class="text-red-700 font-semibold">DESTRUIDO</span></span>
+          <span class="font-mono text-[11px] text-slate-500">{{ a.acta_destruccion }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+
+    <div class="bg-white rounded-xl border p-5 shadow-sm overflow-x-auto">
+      <h2 class="font-semibold text-slate-900 mb-3">Historial de Conciliaciones y Saldos</h2>
+      <table class="w-full text-xs text-left">
+        <thead class="bg-slate-100 text-slate-600 uppercase">
+          <tr>
+            <th class="p-2">Fecha</th>
+            <th class="p-2">Caso</th>
+            <th class="p-2">Cédula</th>
+            <th class="p-2">Valor</th>
+            <th class="p-2">Estado Cartera</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y">
+          {% for co in conciliaciones %}
+          <tr>
+            <td class="p-2">{{ co.fecha_pago }}</td>
+            <td class="p-2 font-mono">{{ co.numero_caso or 'Sin cruce' }}</td>
+            <td class="p-2">{{ co.cedula_colaborador }}</td>
+            <td class="p-2 font-semibold">{{ co.valor_consignado|cop }}</td>
+            <td class="p-2">
+              <span class="px-2 py-0.5 rounded font-semibold {% if co.estado_cartera == 'Conciliado' %}bg-emerald-100 text-emerald-800{% else %}bg-amber-100 text-amber-800{% endif %}">
+                {{ co.estado_cartera }}
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<script>
+function precargar(ced, dias, val, ent) {
+  document.getElementById('c_ced').value = ced;
+  document.getElementById('c_dias').value = dias;
+  document.getElementById('c_val').value = val;
+  document.getElementById('c_ent').value = ent;
+}
+</script>
+{% endblock %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Informe Mensual SG-SST (CU-07 / RN-09){% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">Informe Mensual Estadístico SG-SST (RN-09)</h1>
+    <p class="text-sm text-slate-500">Ventana legal de entrega: primeros 3 días hábiles del mes (límite mes actual: <strong>{{ fecha_limite_sgsst }}</strong>).</p>
+  </div>
+  <a href="/sgsst/reporte/exportar-csv" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2 rounded-lg">
+    ⬇ Descargar Informe CSV
+  </a>
+</div>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+  <div class="bg-white rounded-xl border p-4 shadow-sm">
+    <div class="text-xs text-slate-500">Total Expedientes</div>
+    <div class="text-2xl font-bold text-slate-900">{{ resumen.total_casos }}</div>
+  </div>
+  <div class="bg-white rounded-xl border p-4 shadow-sm">
+    <div class="text-xs text-slate-500">Días de Ausentismo</div>
+    <div class="text-2xl font-bold text-blue-900">{{ resumen.total_dias }} días</div>
+  </div>
+  <div class="bg-white rounded-xl border p-4 shadow-sm">
+    <div class="text-xs text-slate-500">Cartera Total EPS/ARL</div>
+    <div class="text-2xl font-bold text-emerald-700">{{ resumen.total_recobro|cop }}</div>
+  </div>
+  <div class="bg-white rounded-xl border p-4 shadow-sm">
+    <div class="text-xs text-slate-500">Casos Prolongados (&ge;90d)</div>
+    <div class="text-2xl font-bold text-amber-700">{{ resumen.casos_prolongados or 0 }}</div>
+  </div>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-6">
+  <div class="bg-white rounded-xl border p-5 shadow-sm">
+    <h2 class="font-semibold text-slate-900 mb-3">Ausentismo por Tipo de Contingencia</h2>
+    <table class="w-full text-xs text-left">
+      <thead class="bg-slate-100 text-slate-600 uppercase">
+        <tr><th class="p-2">Contingencia</th><th class="p-2">Casos</th><th class="p-2">Días</th><th class="p-2">Valor Entidad</th></tr>
+      </thead>
+      <tbody class="divide-y">
+        {% for r in por_contingencia %}
+        <tr><td class="p-2 font-medium">{{ r.tipo_contingencia }}</td><td class="p-2">{{ r.casos }}</td><td class="p-2">{{ r.dias }}</td><td class="p-2">{{ r.valor|cop }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="bg-white rounded-xl border p-5 shadow-sm">
+    <h2 class="font-semibold text-slate-900 mb-3">Top Diagnósticos CIE-10</h2>
+    <table class="w-full text-xs text-left">
+      <thead class="bg-slate-100 text-slate-600 uppercase">
+        <tr><th class="p-2">Código CIE-10</th><th class="p-2">Casos</th><th class="p-2">Días Totales</th></tr>
+      </thead>
+      <tbody class="divide-y">
+        {% for t in top_cie10 %}
+        <tr><td class="p-2 font-mono font-bold">{{ t.codigo_cie10 }}</td><td class="p-2">{{ t.casos }}</td><td class="p-2">{{ t.dias }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="bg-white rounded-xl border p-5 shadow-sm mt-6 overflow-x-auto">
+  <h2 class="font-semibold text-slate-900 mb-3">Comportamiento por Entidad EPS / ARL</h2>
+  <table class="w-full text-xs text-left">
+    <thead class="bg-slate-100 text-slate-600 uppercase">
+      <tr><th class="p-2">Entidad</th><th class="p-2">Casos</th><th class="p-2">Días</th><th class="p-2">Pagado</th><th class="p-2">Cartera Pendiente</th></tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for e in por_entidad %}
+      <tr>
+        <td class="p-2 font-semibold">{{ e.nombre_eps_arl }}</td>
+        <td class="p-2">{{ e.casos }}</td>
+        <td class="p-2">{{ e.dias }}</td>
+        <td class="p-2 text-emerald-700 font-semibold">{{ e.pagado|cop }}</td>
+        <td class="p-2 text-amber-700 font-semibold">{{ e.cartera_pendiente|cop }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

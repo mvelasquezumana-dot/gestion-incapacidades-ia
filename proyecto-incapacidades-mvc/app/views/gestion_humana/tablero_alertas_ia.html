@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Tablero Predictivo de Riesgo e IA (CU-12){% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold text-slate-900">Tablero Inteligente de Riesgo y Prioridad de Cobro (CU-12)</h1>
+    <p class="text-sm text-slate-500">Ranking automático generado con <code class="bg-slate-200 px-1.5 py-0.5 rounded text-xs">modelo_rechazo_eps.pkl</code> ponderando valor IBC, vigencia y tasa histórica de glosa por EPS/ARL.</p>
+  </div>
+  {% if modelo_info %}
+  <div class="bg-blue-950 text-white rounded-xl px-4 py-2.5 text-xs">
+    <div class="font-bold">{{ modelo_info.model_type }} Activo</div>
+    <div class="text-blue-200">Muestras: {{ modelo_info.train_samples }} · Exactitud: {{ modelo_info.train_accuracy_pct }}%</div>
+  </div>
+  {% endif %}
+</div>
+
+<div class="bg-white rounded-xl border shadow-sm overflow-x-auto">
+  <table class="w-full text-xs text-left">
+    <thead class="bg-slate-100 text-slate-600 uppercase">
+      <tr>
+        <th class="p-3">Caso</th>
+        <th class="p-3">Colaborador / Entidad</th>
+        <th class="p-3">Estado</th>
+        <th class="p-3">Recobro IBC</th>
+        <th class="p-3">Riesgo Rechazo IA</th>
+        <th class="p-3">Prioridad Cobro</th>
+        <th class="p-3">Alertas Preventivas</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for c in casos %}
+      <tr>
+        <td class="p-3 font-mono font-bold text-blue-900">{{ c.numero_caso }}</td>
+        <td class="p-3">
+          <div class="font-semibold text-slate-800">{{ c.nombre_completo }}</div>
+          <div class="text-slate-500">{{ c.nombre_eps_arl }} (Glosa hist: {{ c.tasa_glosa_historica }}%)</div>
+        </td>
+        <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">{{ c.estado_actual }}</span></td>
+        <td class="p-3 font-semibold">{{ c.valor_entidad|cop }}</td>
+        <td class="p-3">
+          <span class="px-2.5 py-1 rounded-full font-bold
+            {% if c.nivel_riesgo_ia == 'Alto' %}bg-red-100 text-red-800
+            {% elif c.nivel_riesgo_ia == 'Medio' %}bg-amber-100 text-amber-800
+            {% else %}bg-emerald-100 text-emerald-800{% endif %}">
+            {{ c.puntaje_riesgo_ia or 0 }}/100 ({{ c.nivel_riesgo_ia or 'Bajo' }})
+          </span>
+        </td>
+        <td class="p-3 font-bold text-indigo-900">{{ c.prioridad_cobro_ia or 0 }}/100</td>
+        <td class="p-3 text-slate-600 max-w-sm">{{ c.alertas_ia }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

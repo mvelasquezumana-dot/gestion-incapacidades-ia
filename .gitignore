@@ -1,0 +1,27 @@
+# Entornos virtuales y caché de Python
+.venv/
+venv/
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.coverage
+
+# Base de datos local SQLite (se genera automáticamente con datos demo al iniciar)
+*.sqlite3
+*.db
+
+# Bóveda cifrada AES-256 y archivos temporales de ejecución (Ley 1581 de 2012)
+proyecto-incapacidades-mvc/storage/.vault_aes256.key
+proyecto-incapacidades-mvc/storage/activos_en_tramite/*
+!proyecto-incapacidades-mvc/storage/activos_en_tramite/.gitkeep
+proyecto-incapacidades-mvc/storage/gestion_documental/*
+!proyecto-incapacidades-mvc/storage/gestion_documental/.gitkeep
+proyecto-incapacidades-mvc/storage/purga_historias_clinicas/*
+!proyecto-incapacidades-mvc/storage/purga_historias_clinicas/.gitkeep
+
+# Variables de entorno y archivos del sistema operativo
+.env
+.DS_Store
+Thumbs.db
+*.log

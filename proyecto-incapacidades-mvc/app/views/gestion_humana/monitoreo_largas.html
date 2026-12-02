@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Monitoreo de Incapacidades Largas (CU-08){% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-slate-900">Monitoreo de Incapacidades Prolongadas (CU-08 / RN-08)</h1>
+  <p class="text-sm text-slate-500">Control automático de hitos legales: 90 días (preventiva), 120 días (Concepto de Rehabilitación), 150 días (verificación EPS) y 180 días (traslado a AFP).</p>
+</div>
+
+<div class="space-y-4">
+  {% for item in evaluados %}
+  {% set inc = item.inc %}
+  <div class="bg-white rounded-xl border shadow-sm p-5 {% if inc.dias_acumulados >= 180 %}border-red-500{% elif inc.dias_acumulados >= 120 %}border-amber-400{% endif %}">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-2">
+      <div>
+        <span class="font-mono font-bold text-blue-900">{{ inc.numero_caso }}</span> ·
+        <strong>{{ inc.nombre_completo }}</strong> (CC {{ inc.cedula_colaborador }}) · {{ inc.nombre_eps_arl }}
+      </div>
+      <span class="px-3 py-1 rounded-full text-xs font-bold
+        {% if inc.dias_acumulados >= 180 %}bg-red-600 text-white
+        {% elif inc.dias_acumulados >= 120 %}bg-amber-100 text-amber-900
+        {% elif inc.dias_acumulados >= 90 %}bg-yellow-100 text-yellow-900
+        {% else %}bg-slate-100 text-slate-700{% endif %}">
+        {{ inc.dias_acumulados }} días acumulados
+      </span>
+    </div>
+
+    {% if item.alerta %}
+      <div class="bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 text-xs text-amber-900 font-medium mb-3">
+        {{ item.alerta }}
+      </div>
+    {% endif %}
+
+    <div class="flex flex-wrap items-center gap-3 text-xs">
+      <span>Estado: <strong>{{ inc.estado_actual }}</strong></span>
+      <span>· Concepto Rehabilitación (120d): <strong>{% if inc.concepto_rehabilitacion_solicitado %}Solicitado ✓{% else %}Pendiente{% endif %}</strong></span>
+      <span>· Traslado AFP (&gt;180d): <strong>{% if inc.trasladado_afp %}Documentado ✓{% else %}No aplica / Pendiente{% endif %}</strong></span>
+    </div>
+
+    {% if user.rol in ['Administrador', 'Auxiliar Admin. de Personal'] %}
+    <div class="mt-3 pt-3 border-t flex flex-wrap gap-2 text-xs">
+      {% if inc.dias_acumulados >= 120 and not inc.concepto_rehabilitacion_solicitado %}
+      <form method="post" action="/gestion/monitoreo-largas/{{ inc.id_incapacidad }}/rehabilitacion">
+        <button class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-3 py-1.5 rounded-lg">
+          Registrar Solicitud Concepto Rehabilitación (Día 120)
+        </button>
+      </form>
+      {% endif %}
+      {% if inc.dias_acumulados >= 180 and not inc.trasladado_afp %}
+      <form method="post" action="/gestion/monitoreo-largas/{{ inc.id_incapacidad }}/traslado-afp">
+        <button class="bg-red-700 hover:bg-red-800 text-white font-semibold px-3 py-1.5 rounded-lg">
+          Registrar Traslado Económico a AFP (&gt;180 días)
+        </button>
+      </form>
+      {% endif %}
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

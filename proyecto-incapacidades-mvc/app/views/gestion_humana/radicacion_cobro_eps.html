@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Radicación, Liquidación IBC y Seguimiento (CU-05 / CU-06){% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-slate-900">Radicación ante EPS/ARL y Seguimiento de Cartera (CU-05 y CU-06)</h1>
+  <p class="text-sm text-slate-500">Liquidación automática IBC (100% / 66,67% / 50%, piso 1 SMLMV), registro de radicado y control de glosas/persuasivos.</p>
+</div>
+
+<section class="mb-8">
+  <h2 class="text-lg font-bold text-slate-800 mb-3">1. Expedientes Validados Listos para Liquidar y Radicar (CU-05)</h2>
+  {% if not para_radicar %}
+    <div class="bg-white rounded-xl border p-5 text-sm text-slate-500">No hay expedientes validados pendientes de radicación. Aprueba primero uno en "Verificación".</div>
+  {% else %}
+  <div class="space-y-4">
+    {% for inc in para_radicar %}
+    <div class="bg-white rounded-xl border shadow-sm p-5">
+      <div class="flex flex-wrap justify-between gap-2 mb-3">
+        <div>
+          <span class="font-mono font-bold text-blue-900">{{ inc.numero_caso }}</span> ·
+          <strong>{{ inc.nombre_completo }}</strong> · {{ inc.nombre_eps_arl }}
+          <div class="text-xs text-slate-500">Canal: {{ inc.canal_radicacion }} · {{ inc.tipo_contingencia }} ({{ inc.dias_totales }} días)</div>
+        </div>
+        <div class="text-right text-xs">
+          <div>Valor Empleador: <strong>{{ inc.valor_empleador|cop }}</strong></div>
+          <div class="text-emerald-700 font-bold text-sm">A recobrar EPS/ARL: {{ inc.valor_entidad|cop }}</div>
+        </div>
+      </div>
+      <form method="post" action="/gestion/radicar/{{ inc.id_incapacidad }}" enctype="multipart/form-data" class="flex flex-wrap gap-3 items-end text-xs border-t pt-3">
+        <div>
+          <label class="block text-slate-500 mb-1">N° Radicado EPS/ARL</label>
+          <input name="numero_radicado" required placeholder="RAD-2026-XXXX" class="border rounded-lg px-3 py-1.5" />
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Fecha radicación</label>
+          <input name="fecha_radicacion" type="date" value="{{ hoy }}" required class="border rounded-lg px-3 py-1.5" />
+        </div>
+        <div>
+          <label class="block text-slate-500 mb-1">Comprobante PDF (opcional)</label>
+          <input type="file" name="comprobante" accept=".pdf,.jpg,.jpeg,.png" />
+        </div>
+        <button class="bg-blue-900 hover:bg-blue-800 text-white font-semibold px-4 py-2 rounded-lg">
+          Liquidar IBC y Marcar 'Cobrada'
+        </button>
+      </form>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<section>
+  <h2 class="text-lg font-bold text-slate-800 mb-3">2. Seguimiento de Cartera Radicada y Rechazos (CU-06 · Priorizado por IA)</h2>
+  {% if not cartera %}
+    <div class="bg-white rounded-xl border p-5 text-sm text-slate-500">No hay incapacidades en estado 'Cobrada' o 'Rechazada'.</div>
+  {% else %}
+  <div class="space-y-4">
+    {% for inc in cartera %}
+    <div class="bg-white rounded-xl border shadow-sm p-5">
+      <div class="flex flex-wrap justify-between items-start gap-2 mb-3">
+        <div>
+          <span class="font-mono font-bold text-blue-900">{{ inc.numero_caso }}</span> ·
+          <strong>{{ inc.nombre_completo }}</strong> · {{ inc.nombre_eps_arl }}
+          <span class="ml-2 text-xs text-slate-500">Radicado: <strong>{{ inc.numero_radicado or 'N/A' }}</strong></span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800 font-bold">Prioridad IA: {{ inc.prioridad_cobro_ia or 0 }}/100</span>
+          <span class="px-2.5 py-1 rounded-full font-bold {% if inc.estado_actual == 'Cobrada' %}bg-blue-100 text-blue-800{% else %}bg-red-100 text-red-800{% endif %}">
+            {{ inc.estado_actual }}
+          </span>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-600 mb-3">
+        Recobro esperado: <strong>{{ inc.valor_entidad|cop }}</strong> · Cobros persuasivos: <strong>{{ inc.cobros_persuasivos }}/2</strong>
+        {% if inc.causal_rechazo %} · <span class="text-red-700">Causal: {{ inc.causal_rechazo }}</span>{% endif %}
+      </div>
+
+      <div class="flex flex-wrap gap-3 items-center border-t pt-3 text-xs">
+        {% if inc.estado_actual == 'Cobrada' %}
+        <form method="post" action="/gestion/seguimiento/{{ inc.id_incapacidad }}/rechazo" class="flex flex-wrap gap-2 items-center">
+          <input name="causal_rechazo" required placeholder="Motivo de glosa o rechazo EPS..." class="border rounded-lg px-3 py-1.5 w-60" />
+          <select name="subsanable" class="border rounded-lg px-2 py-1.5">
+            <option value="1">Causal subsanable</option>
+            <option value="0">No subsanable / Mora</option>
+          </select>
+          <button class="bg-red-700 hover:bg-red-800 text-white font-semibold px-3 py-1.5 rounded-lg">Registrar Rechazo</button>
+        </form>
+        {% else %}
+          {% if inc.rechazo_subsanable %}
+          <form method="post" action="/gestion/seguimiento/{{ inc.id_incapacidad }}/subsanar-reradicar" class="flex gap-2 items-center">
+            <input name="nuevo_radicado" required placeholder="Nuevo N° radicado..." class="border rounded-lg px-3 py-1.5" />
+            <button class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-3 py-1.5 rounded-lg">Corregir y Re-radicar</button>
+          </form>
+          {% endif %}
+          {% if inc.cobros_persuasivos < 2 %}
+          <form method="post" action="/gestion/seguimiento/{{ inc.id_incapacidad }}/persuasivo">
+            <button class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-3 py-1.5 rounded-lg">
+              Registrar Cobro Persuasivo ({{ inc.cobros_persuasivos + 1 }}/2)
+            </button>
+          </form>
+          {% elif not inc.en_cobro_juridico %}
+          <form method="post" action="/gestion/seguimiento/{{ inc.id_incapacidad }}/trasladar-juridica">
+            <button class="bg-purple-800 hover:bg-purple-900 text-white font-semibold px-3 py-1.5 rounded-lg">
+              Trasladar a Cartera / Jurídica (CU-09)
+            </button>
+          </form>
+          {% else %}
+            <span class="px-2.5 py-1 rounded bg-purple-100 text-purple-900 font-semibold">En Cobro Jurídico (CU-09)</span>
+          {% endif %}
+        {% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

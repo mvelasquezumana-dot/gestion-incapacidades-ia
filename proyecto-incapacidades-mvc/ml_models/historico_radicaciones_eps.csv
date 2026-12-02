@@ -1,0 +1,401 @@
+id_radicacion,entidad,tipo_contingencia,dias_totales,soportes_faltantes,dias_restantes_vigencia,tasa_glosa_eps,reporte_extemporaneo,rechazada
+1,Nueva EPS,Enfermedad General,45,0,3,28.0,0,0
+2,ARL SURA,Accidente de Tránsito,45,1,170,9.0,0,1
+3,Salud Total EPS,Enfermedad General,3,0,3,22.0,0,0
+4,ARL Positiva,Accidente de Trabajo/ARL,8,0,90,14.0,0,0
+5,ARL SURA,Paternidad,45,0,90,9.0,1,0
+6,SOS EPS,Enfermedad General,60,0,90,24.5,0,0
+7,ARL SURA,Maternidad,45,0,3,9.0,0,0
+8,ARL Positiva,Enfermedad General,45,0,150,14.0,0,0
+9,EPS SURA,Enfermedad General,5,1,3,12.5,0,1
+10,EPS Sanitas,Enfermedad General,8,1,3,18.5,0,1
+11,ARL Positiva,Accidente de Trabajo/ARL,45,0,150,14.0,0,0
+12,ARL Positiva,Accidente de Tránsito,20,0,40,14.0,0,1
+13,EPS Sanitas,Accidente de Trabajo/ARL,60,2,170,18.5,0,1
+14,ARL Positiva,Enfermedad General,30,1,-5,14.0,0,1
+15,Nueva EPS,Enfermedad General,45,0,8,28.0,0,0
+16,ARL Positiva,Maternidad,12,2,90,14.0,1,1
+17,ARL SURA,Enfermedad General,2,0,170,9.0,0,0
+18,Nueva EPS,Accidente de Trabajo/ARL,8,0,-5,28.0,0,0
+19,Asmet Salud EPS,Enfermedad General,15,0,170,34.0,0,0
+20,Salud Total EPS,Enfermedad General,5,2,40,22.0,1,1
+21,EPS Sanitas,Accidente de Tránsito,60,0,150,18.5,0,1
+22,Salud Total EPS,Enfermedad General,3,0,3,22.0,1,1
+23,Asmet Salud EPS,Maternidad,2,0,170,34.0,0,0
+24,Asmet Salud EPS,Maternidad,30,2,8,34.0,1,1
+25,ARL SURA,Accidente de Trabajo/ARL,30,0,3,9.0,0,1
+26,EPS Sanitas,Enfermedad General,45,2,-5,18.5,0,1
+27,Salud Total EPS,Enfermedad General,2,0,15,22.0,0,0
+28,EPS Sanitas,Enfermedad General,5,0,150,18.5,0,0
+29,ARL SURA,Enfermedad General,15,0,170,9.0,0,0
+30,ARL SURA,Enfermedad General,5,0,170,9.0,0,0
+31,SOS EPS,Accidente de Tránsito,8,0,3,24.5,0,0
+32,ARL SURA,Enfermedad General,5,2,90,9.0,0,1
+33,Salud Total EPS,Enfermedad General,12,0,15,22.0,0,0
+34,EPS Sanitas,Enfermedad General,12,0,150,18.5,1,0
+35,Asmet Salud EPS,Accidente de Trabajo/ARL,5,0,3,34.0,0,1
+36,Nueva EPS,Enfermedad General,15,0,40,28.0,1,0
+37,SOS EPS,Enfermedad General,2,0,15,24.5,1,1
+38,Asmet Salud EPS,Enfermedad General,30,0,-5,34.0,0,1
+39,Salud Total EPS,Enfermedad General,20,2,3,22.0,0,1
+40,SOS EPS,Enfermedad General,15,0,150,24.5,0,0
+41,Asmet Salud EPS,Enfermedad General,3,0,150,34.0,0,0
+42,Asmet Salud EPS,Enfermedad General,2,1,3,34.0,1,1
+43,EPS SURA,Enfermedad General,15,0,40,12.5,1,0
+44,Asmet Salud EPS,Enfermedad General,20,0,150,34.0,0,0
+45,EPS Sanitas,Enfermedad General,45,1,150,18.5,0,0
+46,Salud Total EPS,Enfermedad General,12,0,150,22.0,0,0
+47,Nueva EPS,Accidente de Tránsito,45,0,40,28.0,0,0
+48,Asmet Salud EPS,Enfermedad General,2,0,15,34.0,0,0
+49,EPS Sanitas,Maternidad,20,1,90,18.5,0,1
+50,SOS EPS,Enfermedad General,8,0,170,24.5,0,0
+51,ARL Positiva,Maternidad,60,0,8,14.0,0,1
+52,EPS SURA,Paternidad,45,1,-5,12.5,0,1
+53,Asmet Salud EPS,Enfermedad General,12,0,3,34.0,0,1
+54,Salud Total EPS,Accidente de Tránsito,60,0,-5,22.0,0,1
+55,EPS Sanitas,Paternidad,3,0,150,18.5,0,0
+56,EPS SURA,Accidente de Trabajo/ARL,8,0,40,12.5,0,0
+57,EPS Sanitas,Paternidad,8,2,-5,18.5,0,1
+58,ARL SURA,Enfermedad General,45,0,-5,9.0,1,1
+59,EPS Sanitas,Enfermedad General,3,0,-5,18.5,0,1
+60,SOS EPS,Enfermedad General,5,0,15,24.5,1,0
+61,ARL Positiva,Enfermedad General,3,0,40,14.0,0,0
+62,ARL Positiva,Enfermedad General,45,0,90,14.0,0,0
+63,Asmet Salud EPS,Enfermedad General,3,1,40,34.0,0,1
+64,EPS Sanitas,Enfermedad General,45,0,90,18.5,0,0
+65,ARL Positiva,Enfermedad General,5,0,170,14.0,0,0
+66,Asmet Salud EPS,Accidente de Tránsito,15,0,150,34.0,1,1
+67,EPS Sanitas,Enfermedad General,15,1,90,18.5,0,0
+68,SOS EPS,Enfermedad General,12,0,8,24.5,0,1
+69,SOS EPS,Enfermedad General,20,0,90,24.5,0,0
+70,ARL Positiva,Maternidad,45,0,150,14.0,0,0
+71,ARL SURA,Accidente de Trabajo/ARL,2,0,40,9.0,1,0
+72,ARL SURA,Accidente de Tránsito,30,1,170,9.0,0,1
+73,Salud Total EPS,Accidente de Trabajo/ARL,12,0,15,22.0,0,0
+74,Asmet Salud EPS,Enfermedad General,8,0,-5,34.0,0,1
+75,Salud Total EPS,Maternidad,8,0,8,22.0,0,1
+76,ARL SURA,Accidente de Trabajo/ARL,60,0,3,9.0,1,0
+77,EPS SURA,Enfermedad General,45,2,170,12.5,0,1
+78,Asmet Salud EPS,Enfermedad General,30,0,90,34.0,0,1
+79,ARL Positiva,Enfermedad General,30,1,40,14.0,0,1
+80,Asmet Salud EPS,Enfermedad General,20,0,-5,34.0,0,1
+81,SOS EPS,Paternidad,60,0,90,24.5,0,0
+82,Asmet Salud EPS,Enfermedad General,45,1,8,34.0,0,0
+83,ARL SURA,Accidente de Trabajo/ARL,60,2,-5,9.0,0,1
+84,EPS Sanitas,Enfermedad General,12,1,170,18.5,1,1
+85,Asmet Salud EPS,Enfermedad General,20,0,15,34.0,1,0
+86,EPS Sanitas,Accidente de Trabajo/ARL,5,1,-5,18.5,0,1
+87,SOS EPS,Accidente de Tránsito,5,0,90,24.5,1,1
+88,EPS SURA,Accidente de Tránsito,5,0,170,12.5,0,0
+89,SOS EPS,Enfermedad General,15,1,3,24.5,0,1
+90,EPS Sanitas,Maternidad,5,1,-5,18.5,0,1
+91,Asmet Salud EPS,Enfermedad General,12,0,-5,34.0,1,1
+92,Nueva EPS,Enfermedad General,20,0,8,28.0,0,0
+93,ARL Positiva,Enfermedad General,5,0,150,14.0,0,0
+94,Asmet Salud EPS,Accidente de Trabajo/ARL,12,0,170,34.0,0,0
+95,ARL Positiva,Enfermedad General,8,1,3,14.0,0,1
+96,EPS Sanitas,Enfermedad General,8,0,15,18.5,0,0
+97,ARL SURA,Enfermedad General,5,0,40,9.0,0,0
+98,EPS SURA,Enfermedad General,30,1,90,12.5,0,1
+99,EPS Sanitas,Enfermedad General,15,0,-5,18.5,0,1
+100,Asmet Salud EPS,Accidente de Tránsito,3,0,90,34.0,0,0
+101,Nueva EPS,Accidente de Tránsito,12,0,-5,28.0,1,1
+102,Nueva EPS,Enfermedad General,60,2,170,28.0,0,1
+103,Asmet Salud EPS,Enfermedad General,3,0,8,34.0,0,1
+104,EPS SURA,Accidente de Trabajo/ARL,3,1,3,12.5,0,1
+105,Asmet Salud EPS,Accidente de Trabajo/ARL,12,2,15,34.0,0,0
+106,Salud Total EPS,Enfermedad General,45,1,90,22.0,0,1
+107,EPS Sanitas,Enfermedad General,3,0,150,18.5,0,1
+108,Salud Total EPS,Enfermedad General,2,0,8,22.0,0,0
+109,Asmet Salud EPS,Enfermedad General,20,1,-5,34.0,0,1
+110,EPS Sanitas,Paternidad,3,0,15,18.5,0,0
+111,ARL Positiva,Enfermedad General,3,1,150,14.0,0,1
+112,Salud Total EPS,Enfermedad General,5,0,90,22.0,1,1
+113,EPS SURA,Enfermedad General,45,0,170,12.5,0,1
+114,ARL Positiva,Accidente de Tránsito,45,0,-5,14.0,0,1
+115,Salud Total EPS,Accidente de Trabajo/ARL,30,0,3,22.0,1,1
+116,Salud Total EPS,Enfermedad General,60,0,170,22.0,0,1
+117,EPS Sanitas,Enfermedad General,45,0,15,18.5,0,1
+118,Asmet Salud EPS,Enfermedad General,20,0,15,34.0,1,0
+119,Nueva EPS,Enfermedad General,60,0,15,28.0,1,1
+120,Asmet Salud EPS,Enfermedad General,5,0,-5,34.0,0,1
+121,EPS Sanitas,Paternidad,60,1,15,18.5,0,1
+122,EPS Sanitas,Accidente de Trabajo/ARL,15,0,3,18.5,1,0
+123,Nueva EPS,Paternidad,30,0,90,28.0,0,0
+124,EPS SURA,Accidente de Trabajo/ARL,8,0,15,12.5,0,0
+125,EPS Sanitas,Enfermedad General,45,0,-5,18.5,0,1
+126,ARL Positiva,Enfermedad General,8,0,8,14.0,0,0
+127,ARL Positiva,Enfermedad General,5,0,40,14.0,1,0
+128,EPS SURA,Enfermedad General,12,2,150,12.5,0,1
+129,Nueva EPS,Enfermedad General,15,0,3,28.0,0,0
+130,ARL Positiva,Accidente de Tránsito,12,0,150,14.0,0,0
+131,EPS Sanitas,Enfermedad General,45,0,15,18.5,0,0
+132,ARL SURA,Enfermedad General,15,0,3,9.0,0,1
+133,Asmet Salud EPS,Accidente de Trabajo/ARL,20,0,40,34.0,0,0
+134,ARL SURA,Accidente de Trabajo/ARL,15,1,170,9.0,0,1
+135,EPS SURA,Accidente de Trabajo/ARL,8,0,150,12.5,0,0
+136,ARL SURA,Accidente de Trabajo/ARL,2,0,-5,9.0,0,1
+137,SOS EPS,Accidente de Tránsito,8,2,40,24.5,0,1
+138,Asmet Salud EPS,Accidente de Tránsito,15,1,15,34.0,1,1
+139,ARL SURA,Accidente de Trabajo/ARL,15,1,15,9.0,0,1
+140,EPS SURA,Enfermedad General,8,0,150,12.5,0,0
+141,ARL SURA,Enfermedad General,15,0,3,9.0,0,1
+142,ARL SURA,Enfermedad General,60,0,3,9.0,0,1
+143,EPS SURA,Enfermedad General,3,1,8,12.5,0,1
+144,Nueva EPS,Accidente de Tránsito,8,1,170,28.0,0,1
+145,Nueva EPS,Enfermedad General,5,0,3,28.0,0,0
+146,ARL SURA,Accidente de Tránsito,5,0,170,9.0,0,0
+147,ARL Positiva,Enfermedad General,30,0,3,14.0,0,0
+148,ARL SURA,Accidente de Trabajo/ARL,12,1,15,9.0,0,1
+149,EPS Sanitas,Enfermedad General,5,0,40,18.5,0,0
+150,Nueva EPS,Accidente de Trabajo/ARL,15,2,3,28.0,0,1
+151,SOS EPS,Enfermedad General,60,1,40,24.5,0,0
+152,EPS Sanitas,Enfermedad General,12,0,40,18.5,0,0
+153,SOS EPS,Enfermedad General,60,0,90,24.5,0,0
+154,SOS EPS,Enfermedad General,60,0,15,24.5,0,0
+155,Asmet Salud EPS,Accidente de Trabajo/ARL,3,0,150,34.0,0,0
+156,ARL SURA,Accidente de Trabajo/ARL,15,1,150,9.0,0,1
+157,Asmet Salud EPS,Enfermedad General,15,0,90,34.0,0,0
+158,SOS EPS,Accidente de Tránsito,2,0,170,24.5,1,1
+159,SOS EPS,Enfermedad General,45,1,3,24.5,0,1
+160,ARL SURA,Enfermedad General,12,0,15,9.0,1,0
+161,EPS SURA,Accidente de Trabajo/ARL,60,0,3,12.5,0,0
+162,EPS SURA,Enfermedad General,3,1,15,12.5,1,0
+163,Nueva EPS,Accidente de Tránsito,3,2,150,28.0,1,1
+164,EPS SURA,Accidente de Tránsito,12,0,90,12.5,0,0
+165,ARL Positiva,Enfermedad General,2,0,8,14.0,0,0
+166,EPS Sanitas,Accidente de Trabajo/ARL,2,0,150,18.5,0,0
+167,EPS Sanitas,Accidente de Tránsito,12,1,3,18.5,0,1
+168,SOS EPS,Paternidad,30,0,8,24.5,1,1
+169,SOS EPS,Enfermedad General,3,0,150,24.5,1,0
+170,Nueva EPS,Maternidad,2,0,3,28.0,0,1
+171,Asmet Salud EPS,Enfermedad General,12,0,3,34.0,0,1
+172,Salud Total EPS,Enfermedad General,15,1,8,22.0,1,1
+173,SOS EPS,Accidente de Trabajo/ARL,20,0,170,24.5,0,0
+174,EPS Sanitas,Maternidad,30,0,8,18.5,0,1
+175,EPS SURA,Paternidad,15,1,15,12.5,0,1
+176,EPS SURA,Maternidad,5,0,150,12.5,0,0
+177,Nueva EPS,Enfermedad General,3,0,150,28.0,1,0
+178,SOS EPS,Enfermedad General,2,2,40,24.5,0,1
+179,Salud Total EPS,Accidente de Trabajo/ARL,45,0,90,22.0,1,0
+180,Asmet Salud EPS,Enfermedad General,30,2,150,34.0,0,1
+181,Salud Total EPS,Enfermedad General,60,1,170,22.0,0,1
+182,Asmet Salud EPS,Maternidad,8,0,40,34.0,0,0
+183,ARL SURA,Enfermedad General,3,0,-5,9.0,0,0
+184,EPS SURA,Accidente de Trabajo/ARL,2,0,170,12.5,0,0
+185,Asmet Salud EPS,Paternidad,12,0,150,34.0,0,1
+186,Salud Total EPS,Enfermedad General,2,0,170,22.0,0,0
+187,EPS Sanitas,Accidente de Tránsito,60,0,40,18.5,0,1
+188,ARL SURA,Enfermedad General,8,0,150,9.0,0,0
+189,ARL Positiva,Enfermedad General,15,2,15,14.0,0,0
+190,Asmet Salud EPS,Enfermedad General,8,1,8,34.0,1,1
+191,Salud Total EPS,Maternidad,60,0,170,22.0,1,1
+192,SOS EPS,Accidente de Trabajo/ARL,2,0,170,24.5,0,0
+193,ARL SURA,Maternidad,45,0,90,9.0,0,1
+194,SOS EPS,Enfermedad General,2,0,8,24.5,0,1
+195,Asmet Salud EPS,Maternidad,12,0,40,34.0,1,1
+196,EPS Sanitas,Enfermedad General,12,1,40,18.5,0,1
+197,Nueva EPS,Accidente de Tránsito,5,0,40,28.0,0,1
+198,Nueva EPS,Accidente de Trabajo/ARL,20,1,-5,28.0,0,1
+199,EPS SURA,Maternidad,2,0,8,12.5,1,1
+200,EPS SURA,Enfermedad General,3,0,-5,12.5,1,1
+201,EPS Sanitas,Enfermedad General,8,0,170,18.5,1,1
+202,ARL Positiva,Enfermedad General,45,1,3,14.0,0,0
+203,ARL SURA,Maternidad,3,0,15,9.0,0,1
+204,EPS Sanitas,Enfermedad General,45,0,-5,18.5,1,1
+205,Salud Total EPS,Enfermedad General,2,0,150,22.0,1,0
+206,Nueva EPS,Maternidad,30,0,90,28.0,1,0
+207,EPS SURA,Enfermedad General,5,0,-5,12.5,0,1
+208,EPS Sanitas,Accidente de Tránsito,30,0,90,18.5,0,0
+209,EPS Sanitas,Enfermedad General,60,0,3,18.5,0,0
+210,Salud Total EPS,Enfermedad General,5,2,3,22.0,0,1
+211,Nueva EPS,Enfermedad General,60,1,3,28.0,0,0
+212,EPS SURA,Accidente de Trabajo/ARL,30,1,90,12.5,0,0
+213,EPS SURA,Enfermedad General,8,1,3,12.5,0,1
+214,EPS Sanitas,Paternidad,15,0,15,18.5,0,0
+215,EPS Sanitas,Enfermedad General,30,1,8,18.5,0,1
+216,ARL SURA,Enfermedad General,5,0,8,9.0,0,0
+217,EPS Sanitas,Enfermedad General,5,1,40,18.5,1,1
+218,SOS EPS,Enfermedad General,5,0,170,24.5,0,1
+219,Asmet Salud EPS,Enfermedad General,2,1,3,34.0,0,1
+220,ARL Positiva,Enfermedad General,3,0,170,14.0,0,1
+221,Nueva EPS,Enfermedad General,5,0,8,28.0,0,1
+222,ARL SURA,Accidente de Trabajo/ARL,8,2,170,9.0,0,0
+223,EPS Sanitas,Maternidad,20,1,8,18.5,1,1
+224,ARL SURA,Accidente de Trabajo/ARL,5,0,90,9.0,0,0
+225,EPS SURA,Enfermedad General,8,0,150,12.5,0,0
+226,SOS EPS,Enfermedad General,30,0,150,24.5,0,0
+227,EPS SURA,Enfermedad General,15,0,-5,12.5,0,1
+228,ARL Positiva,Paternidad,30,0,3,14.0,1,0
+229,SOS EPS,Enfermedad General,15,0,90,24.5,0,1
+230,ARL SURA,Paternidad,2,1,90,9.0,0,1
+231,Nueva EPS,Enfermedad General,2,0,90,28.0,1,1
+232,EPS Sanitas,Enfermedad General,3,0,8,18.5,0,1
+233,Nueva EPS,Accidente de Tránsito,8,0,-5,28.0,0,1
+234,Salud Total EPS,Paternidad,20,1,3,22.0,0,1
+235,EPS Sanitas,Accidente de Trabajo/ARL,5,0,15,18.5,0,0
+236,ARL SURA,Enfermedad General,45,0,150,9.0,1,0
+237,Asmet Salud EPS,Enfermedad General,5,0,150,34.0,0,0
+238,EPS Sanitas,Enfermedad General,30,0,3,18.5,0,1
+239,ARL Positiva,Enfermedad General,30,0,-5,14.0,0,0
+240,ARL Positiva,Enfermedad General,60,0,-5,14.0,0,1
+241,SOS EPS,Enfermedad General,15,2,-5,24.5,0,1
+242,ARL SURA,Enfermedad General,8,0,170,9.0,0,0
+243,EPS Sanitas,Enfermedad General,30,0,-5,18.5,0,1
+244,ARL SURA,Enfermedad General,12,0,40,9.0,0,1
+245,Salud Total EPS,Enfermedad General,2,0,15,22.0,0,0
+246,ARL SURA,Enfermedad General,2,0,150,9.0,0,0
+247,Asmet Salud EPS,Enfermedad General,12,0,170,34.0,0,1
+248,Salud Total EPS,Enfermedad General,5,1,-5,22.0,0,1
+249,ARL Positiva,Enfermedad General,15,0,170,14.0,1,1
+250,ARL Positiva,Enfermedad General,2,0,8,14.0,1,1
+251,ARL Positiva,Enfermedad General,3,0,150,14.0,0,0
+252,SOS EPS,Enfermedad General,30,0,-5,24.5,0,1
+253,EPS Sanitas,Enfermedad General,12,0,170,18.5,0,0
+254,ARL SURA,Enfermedad General,5,0,3,9.0,0,0
+255,ARL Positiva,Enfermedad General,5,0,3,14.0,0,0
+256,Salud Total EPS,Maternidad,12,0,150,22.0,0,0
+257,EPS Sanitas,Enfermedad General,60,0,15,18.5,1,1
+258,ARL SURA,Accidente de Trabajo/ARL,45,0,8,9.0,0,1
+259,Nueva EPS,Enfermedad General,8,2,3,28.0,1,1
+260,ARL Positiva,Enfermedad General,2,1,8,14.0,0,1
+261,Asmet Salud EPS,Enfermedad General,5,0,40,34.0,1,0
+262,Asmet Salud EPS,Enfermedad General,45,0,3,34.0,0,1
+263,SOS EPS,Enfermedad General,20,1,-5,24.5,0,1
+264,SOS EPS,Enfermedad General,3,0,90,24.5,0,0
+265,ARL SURA,Enfermedad General,60,0,90,9.0,0,0
+266,Asmet Salud EPS,Accidente de Trabajo/ARL,2,0,40,34.0,0,0
+267,SOS EPS,Enfermedad General,2,0,15,24.5,1,0
+268,ARL SURA,Enfermedad General,2,0,15,9.0,0,0
+269,Nueva EPS,Accidente de Trabajo/ARL,60,0,-5,28.0,1,1
+270,Asmet Salud EPS,Accidente de Trabajo/ARL,12,2,40,34.0,0,1
+271,Asmet Salud EPS,Maternidad,15,1,15,34.0,0,1
+272,Nueva EPS,Enfermedad General,5,0,-5,28.0,0,1
+273,EPS Sanitas,Maternidad,3,0,-5,18.5,0,1
+274,Salud Total EPS,Maternidad,12,0,170,22.0,0,0
+275,ARL SURA,Accidente de Trabajo/ARL,30,0,3,9.0,0,1
+276,SOS EPS,Enfermedad General,30,0,-5,24.5,0,1
+277,EPS SURA,Accidente de Trabajo/ARL,15,0,90,12.5,0,0
+278,EPS Sanitas,Accidente de Tránsito,5,0,90,18.5,0,0
+279,ARL SURA,Accidente de Trabajo/ARL,12,0,90,9.0,0,0
+280,ARL Positiva,Accidente de Tránsito,2,0,40,14.0,1,0
+281,Nueva EPS,Accidente de Trabajo/ARL,8,0,170,28.0,0,0
+282,SOS EPS,Enfermedad General,2,0,170,24.5,0,0
+283,ARL SURA,Accidente de Trabajo/ARL,3,0,40,9.0,0,0
+284,SOS EPS,Enfermedad General,20,1,15,24.5,0,1
+285,EPS SURA,Paternidad,20,0,90,12.5,0,0
+286,SOS EPS,Enfermedad General,60,1,90,24.5,0,1
+287,Nueva EPS,Enfermedad General,30,2,90,28.0,0,1
+288,ARL Positiva,Enfermedad General,12,1,150,14.0,0,1
+289,EPS Sanitas,Paternidad,2,0,40,18.5,0,1
+290,Asmet Salud EPS,Accidente de Tránsito,2,1,90,34.0,0,1
+291,ARL Positiva,Enfermedad General,30,0,170,14.0,0,0
+292,ARL SURA,Accidente de Tránsito,3,0,170,9.0,0,0
+293,Asmet Salud EPS,Enfermedad General,15,0,-5,34.0,0,1
+294,SOS EPS,Accidente de Trabajo/ARL,8,2,150,24.5,0,1
+295,ARL Positiva,Enfermedad General,8,0,8,14.0,0,1
+296,ARL Positiva,Enfermedad General,30,0,15,14.0,0,0
+297,Salud Total EPS,Enfermedad General,3,0,170,22.0,1,1
+298,EPS SURA,Enfermedad General,15,0,-5,12.5,0,1
+299,ARL Positiva,Enfermedad General,15,1,90,14.0,0,1
+300,Nueva EPS,Paternidad,20,0,8,28.0,0,1
+301,Salud Total EPS,Enfermedad General,3,2,40,22.0,0,1
+302,SOS EPS,Enfermedad General,3,0,15,24.5,0,0
+303,Salud Total EPS,Enfermedad General,30,1,40,22.0,0,1
+304,ARL Positiva,Enfermedad General,8,0,40,14.0,0,0
+305,ARL Positiva,Enfermedad General,8,0,170,14.0,0,0
+306,EPS SURA,Enfermedad General,2,0,150,12.5,0,0
+307,SOS EPS,Paternidad,8,1,40,24.5,0,1
+308,Nueva EPS,Maternidad,45,2,15,28.0,0,1
+309,SOS EPS,Accidente de Trabajo/ARL,15,1,40,24.5,0,0
+310,Nueva EPS,Accidente de Tránsito,15,2,150,28.0,0,1
+311,ARL Positiva,Enfermedad General,5,0,8,14.0,1,0
+312,SOS EPS,Accidente de Trabajo/ARL,20,0,3,24.5,1,0
+313,ARL SURA,Enfermedad General,60,2,90,9.0,0,1
+314,EPS SURA,Enfermedad General,3,0,90,12.5,1,0
+315,ARL SURA,Enfermedad General,60,0,-5,9.0,0,1
+316,Salud Total EPS,Enfermedad General,2,0,40,22.0,0,0
+317,Asmet Salud EPS,Paternidad,30,1,8,34.0,1,1
+318,Salud Total EPS,Enfermedad General,5,0,90,22.0,0,0
+319,EPS Sanitas,Enfermedad General,45,1,15,18.5,1,0
+320,EPS SURA,Accidente de Trabajo/ARL,3,2,8,12.5,1,1
+321,Asmet Salud EPS,Enfermedad General,15,0,15,34.0,0,0
+322,SOS EPS,Enfermedad General,15,0,90,24.5,0,0
+323,Asmet Salud EPS,Accidente de Trabajo/ARL,8,1,8,34.0,0,0
+324,Nueva EPS,Enfermedad General,8,1,3,28.0,0,1
+325,ARL Positiva,Enfermedad General,8,0,8,14.0,0,0
+326,EPS SURA,Enfermedad General,45,1,-5,12.5,0,1
+327,Salud Total EPS,Accidente de Tránsito,30,0,8,22.0,0,1
+328,EPS Sanitas,Accidente de Tránsito,30,0,15,18.5,0,0
+329,ARL Positiva,Enfermedad General,45,0,-5,14.0,0,0
+330,ARL Positiva,Enfermedad General,5,0,40,14.0,0,0
+331,Salud Total EPS,Enfermedad General,45,1,40,22.0,1,1
+332,Nueva EPS,Enfermedad General,20,0,8,28.0,1,0
+333,Nueva EPS,Paternidad,5,1,150,28.0,0,1
+334,ARL SURA,Enfermedad General,15,0,8,9.0,0,1
+335,Nueva EPS,Enfermedad General,45,1,15,28.0,0,0
+336,EPS SURA,Paternidad,30,0,3,12.5,0,1
+337,Asmet Salud EPS,Enfermedad General,20,0,150,34.0,0,0
+338,ARL SURA,Enfermedad General,12,2,170,9.0,0,1
+339,ARL SURA,Enfermedad General,3,0,170,9.0,0,0
+340,Salud Total EPS,Maternidad,5,0,90,22.0,0,0
+341,ARL SURA,Enfermedad General,20,0,15,9.0,0,0
+342,ARL Positiva,Enfermedad General,15,2,170,14.0,0,1
+343,Salud Total EPS,Enfermedad General,8,0,150,22.0,0,0
+344,SOS EPS,Enfermedad General,3,0,3,24.5,1,1
+345,Salud Total EPS,Enfermedad General,30,0,-5,22.0,0,1
+346,SOS EPS,Enfermedad General,15,0,3,24.5,0,0
+347,EPS SURA,Enfermedad General,12,0,15,12.5,0,0
+348,Nueva EPS,Enfermedad General,20,1,90,28.0,1,1
+349,ARL Positiva,Accidente de Trabajo/ARL,15,0,90,14.0,0,0
+350,Asmet Salud EPS,Enfermedad General,12,1,8,34.0,0,1
+351,EPS SURA,Maternidad,5,0,8,12.5,0,0
+352,ARL Positiva,Enfermedad General,8,0,150,14.0,0,0
+353,ARL Positiva,Enfermedad General,20,0,170,14.0,0,1
+354,SOS EPS,Enfermedad General,3,0,40,24.5,0,1
+355,Salud Total EPS,Accidente de Tránsito,30,0,170,22.0,0,0
+356,EPS Sanitas,Enfermedad General,15,1,-5,18.5,1,1
+357,SOS EPS,Accidente de Trabajo/ARL,45,0,8,24.5,0,0
+358,Asmet Salud EPS,Maternidad,2,0,170,34.0,0,0
+359,SOS EPS,Enfermedad General,5,0,3,24.5,0,1
+360,ARL SURA,Maternidad,45,2,90,9.0,1,1
+361,EPS SURA,Enfermedad General,2,0,170,12.5,0,0
+362,Salud Total EPS,Enfermedad General,2,0,170,22.0,0,0
+363,ARL SURA,Enfermedad General,5,2,8,9.0,0,1
+364,ARL Positiva,Accidente de Tránsito,2,0,170,14.0,0,0
+365,EPS Sanitas,Enfermedad General,12,1,8,18.5,1,0
+366,Asmet Salud EPS,Maternidad,12,2,90,34.0,1,1
+367,ARL Positiva,Enfermedad General,2,0,40,14.0,1,1
+368,ARL Positiva,Enfermedad General,3,0,15,14.0,0,0
+369,ARL SURA,Enfermedad General,3,1,150,9.0,0,1
+370,EPS SURA,Enfermedad General,3,0,90,12.5,0,0
+371,ARL Positiva,Enfermedad General,2,0,-5,14.0,1,1
+372,ARL Positiva,Accidente de Tránsito,30,2,90,14.0,0,1
+373,ARL Positiva,Enfermedad General,2,1,-5,14.0,0,1
+374,Salud Total EPS,Enfermedad General,60,2,15,22.0,1,1
+375,SOS EPS,Paternidad,30,1,170,24.5,1,0
+376,ARL Positiva,Accidente de Tránsito,5,1,170,14.0,0,0
+377,EPS Sanitas,Enfermedad General,12,0,15,18.5,1,0
+378,ARL SURA,Enfermedad General,45,0,40,9.0,0,0
+379,ARL SURA,Accidente de Tránsito,2,0,3,9.0,0,1
+380,EPS SURA,Accidente de Trabajo/ARL,20,1,3,12.5,1,1
+381,Asmet Salud EPS,Paternidad,60,0,15,34.0,0,0
+382,Asmet Salud EPS,Paternidad,2,0,-5,34.0,1,1
+383,ARL Positiva,Enfermedad General,5,2,150,14.0,0,1
+384,Nueva EPS,Enfermedad General,45,0,40,28.0,0,0
+385,EPS Sanitas,Enfermedad General,5,1,90,18.5,0,0
+386,Salud Total EPS,Accidente de Trabajo/ARL,30,0,15,22.0,1,0
+387,Asmet Salud EPS,Enfermedad General,2,0,40,34.0,0,1
+388,SOS EPS,Enfermedad General,3,1,15,24.5,1,1
+389,ARL Positiva,Accidente de Trabajo/ARL,5,0,15,14.0,0,0
+390,ARL Positiva,Accidente de Trabajo/ARL,60,1,150,14.0,1,1
+391,Asmet Salud EPS,Enfermedad General,60,1,90,34.0,1,1
+392,Nueva EPS,Accidente de Tránsito,3,0,170,28.0,0,0
+393,Asmet Salud EPS,Enfermedad General,3,1,150,34.0,0,1
+394,ARL SURA,Maternidad,3,0,8,9.0,0,0
+395,Nueva EPS,Maternidad,20,0,40,28.0,0,0
+396,SOS EPS,Accidente de Trabajo/ARL,60,0,-5,24.5,0,1
+397,EPS SURA,Accidente de Trabajo/ARL,8,1,40,12.5,0,0
+398,SOS EPS,Maternidad,3,1,3,24.5,0,1
+399,Nueva EPS,Accidente de Tránsito,30,0,8,28.0,1,0
+400,EPS SURA,Accidente de Tránsito,12,1,3,12.5,0,1

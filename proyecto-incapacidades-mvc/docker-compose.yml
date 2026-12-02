@@ -1,0 +1,35 @@
+services:
+  app-incapacidades-mvc:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: app-incapacidades-mvc
+    ports:
+      - "8080:8080"
+    environment:
+      - APP_SECRET_KEY=cambiar-en-produccion-clave-segura
+      - IA_API_URL=http://analizador-ia-api:8000
+    volumes:
+      - ./storage:/app/storage
+      - ./database:/app/database
+    depends_on:
+      - analizador-ia-api
+
+  analizador-ia-api:
+    build:
+      context: .
+      dockerfile: Dockerfile.ia
+    container_name: analizador-ia-api
+    expose:
+      - "8000"
+    # Sin exposición pública directa, tal como especifica el Diagrama de Despliegue
+
+  bd-incapacidades:
+    image: postgres:16-alpine
+    container_name: bd-incapacidades
+    environment:
+      - POSTGRES_DB=bd_incapacidades
+      - POSTGRES_USER=incap_user
+      - POSTGRES_PASSWORD=incap_pass_segura
+    volumes:
+      - ./database/schema_incapacidades.sql:/docker-entrypoint-initdb.d/01_schema.sql

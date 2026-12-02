@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Gestión de Incapacidades y Licencias con IA{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+  {% if user %}
+  <header class="bg-blue-950 text-white shadow">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-sm">IA</div>
+        <div>
+          <div class="font-semibold leading-tight">Gestión de Incapacidades y Licencias</div>
+          <div class="text-xs text-blue-200">{{ user.nombre }} · <span class="font-medium text-white">{{ user.rol }}</span></div>
+        </div>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1.5 text-sm">
+        {% if user.rol in ['Administrador'] %}
+          <a href="/admin/usuarios" class="px-3 py-1.5 rounded-md {% if active_nav=='admin' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Usuarios y Roles</a>
+        {% endif %}
+        {% if user.rol in ['Administrador', 'Colaborador', 'Recepcionista', 'Auxiliar Admin. de Personal'] %}
+          <a href="/reportar" class="px-3 py-1.5 rounded-md {% if active_nav=='reportar' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Reportar</a>
+        {% endif %}
+        <a href="/mis-incapacidades" class="px-3 py-1.5 rounded-md {% if active_nav=='consulta' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Historial</a>
+        {% if user.rol in ['Administrador', 'Auxiliar Admin. de Personal'] %}
+          <a href="/gestion/verificacion" class="px-3 py-1.5 rounded-md {% if active_nav=='verificacion' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Verificación</a>
+          <a href="/gestion/radicacion" class="px-3 py-1.5 rounded-md {% if active_nav=='radicacion' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Radicación y Cobro</a>
+        {% endif %}
+        {% if user.rol in ['Administrador', 'Auxiliar Admin. de Personal', 'Contabilidad / Tesorería', 'Cartera / Jurídica'] %}
+          <a href="/gestion/tablero-ia" class="px-3 py-1.5 rounded-md {% if active_nav=='tablero_ia' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Tablero IA</a>
+        {% endif %}
+        {% if user.rol in ['Administrador', 'Auxiliar Admin. de Personal', 'SG-SST'] %}
+          <a href="/gestion/monitoreo-largas" class="px-3 py-1.5 rounded-md {% if active_nav=='monitoreo' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Largas (&gt;90d)</a>
+        {% endif %}
+        {% if user.rol in ['Administrador', 'Contabilidad / Tesorería', 'Auxiliar Admin. de Personal'] %}
+          <a href="/contabilidad/conciliacion" class="px-3 py-1.5 rounded-md {% if active_nav=='conciliacion' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Conciliación</a>
+        {% endif %}
+        {% if user.rol in ['Administrador', 'SG-SST', 'Auxiliar Admin. de Personal', 'Contabilidad / Tesorería'] %}
+          <a href="/sgsst/reporte" class="px-3 py-1.5 rounded-md {% if active_nav=='sgsst' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">SG-SST</a>
+        {% endif %}
+        {% if user.rol in ['Administrador', 'Cartera / Jurídica', 'Auxiliar Admin. de Personal'] %}
+          <a href="/juridica/cartera" class="px-3 py-1.5 rounded-md {% if active_nav=='juridica' %}bg-blue-700{% else %}hover:bg-blue-900{% endif %}">Jurídica</a>
+        {% endif %}
+        <a href="/logout" class="ml-2 px-3 py-1.5 rounded-md bg-red-600/90 hover:bg-red-700 text-white">Salir</a>
+      </nav>
+    </div>
+  </header>
+  {% endif %}
+
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1">
+    {% if flash %}
+      <div class="mb-5 p-4 rounded-lg border text-sm font-medium
+        {% if flash.category == 'success' %}bg-emerald-50 border-emerald-300 text-emerald-900
+        {% elif flash.category == 'warning' %}bg-amber-50 border-amber-300 text-amber-900
+        {% else %}bg-red-50 border-red-300 text-red-900{% endif %}">
+        {{ flash.message }}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="border-t bg-white text-center text-xs text-slate-500 py-3">
+    Sistema de Gestión de Incapacidades y Licencias con IA · Universidad Tecnológica de Pereira (UTP) · Ley 1581 de 2012
+  </footer>
+</body>
+</html>

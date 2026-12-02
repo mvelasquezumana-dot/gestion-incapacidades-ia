@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Iniciar Sesión (CU-10){% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto mt-8 grid md:grid-cols-2 gap-6 items-start">
+  <div class="bg-white rounded-2xl shadow-sm border p-7">
+    <div class="flex items-center gap-3 mb-5">
+      <div class="w-11 h-11 rounded-xl bg-blue-900 text-white flex items-center justify-center font-bold">IA</div>
+      <div>
+        <h1 class="text-xl font-bold text-slate-900">Iniciar Sesión</h1>
+        <p class="text-xs text-slate-500">CU-10 · Control de Acceso Basado en Roles (RBAC)</p>
+      </div>
+    </div>
+
+    <form method="post" action="/login" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Correo institucional</label>
+        <input id="correo" name="correo" type="email" required placeholder="usuario@empresa.co"
+          class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Contraseña</label>
+        <input id="password" name="password" type="password" required placeholder="••••••••"
+          class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+      </div>
+      <button type="submit"
+        class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-lg text-sm transition">
+        Ingresar a la plataforma
+      </button>
+    </form>
+    <p class="mt-4 text-xs text-slate-500">
+      Seguridad: bloqueo automático tras 5 intentos fallidos y cierre de sesión por inactividad (20 min).
+    </p>
+  </div>
+
+  <div class="bg-blue-950 text-white rounded-2xl p-6 shadow-sm">
+    <h2 class="text-base font-bold mb-1">Accesos rápidos de demostración</h2>
+    <p class="text-xs text-blue-200 mb-4">Haz clic en cualquier rol para llenar las credenciales (clave: <code class="bg-blue-900 px-1.5 py-0.5 rounded">Demo2026*</code>):</p>
+    <div class="space-y-2 text-xs">
+      {% set demos = [
+        ('Administrador', 'admin@empresa.co', 'CU-01, todos los módulos'),
+        ('Colaborador', 'colaborador@empresa.co', 'CU-02, CU-03, subsanación'),
+        ('Recepcionista', 'recepcion@empresa.co', 'CU-02 soporte presencial'),
+        ('Auxiliar Admin. de Personal', 'auxiliar@empresa.co', 'CU-04, CU-05, CU-06, CU-08, CU-11, CU-12'),
+        ('Contabilidad / Tesorería', 'contabilidad@empresa.co', 'CU-07 conciliación y purga RN-10'),
+        ('SG-SST', 'sgsst@empresa.co', 'CU-07 informe mensual ausentismo'),
+        ('Cartera / Jurídica', 'juridica@empresa.co', 'CU-09 tutela, derecho petición, ZIP')
+      ] %}
+      {% for rol, mail, desc in demos %}
+      <button type="button" onclick="llenar('{{ mail }}')"
+        class="w-full text-left bg-blue-900/70 hover:bg-blue-800 rounded-lg px-3 py-2 flex justify-between items-center transition">
+        <div>
+          <div class="font-semibold text-white">{{ rol }}</div>
+          <div class="text-blue-200 text-[11px]">{{ desc }}</div>
+        </div>
+        <span class="text-blue-300 font-mono text-[11px]">{{ mail }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<script>
+function llenar(correo) {
+  document.getElementById('correo').value = correo;
+  document.getElementById('password').value = 'Demo2026*';
+}
+</script>
+{% endblock %}

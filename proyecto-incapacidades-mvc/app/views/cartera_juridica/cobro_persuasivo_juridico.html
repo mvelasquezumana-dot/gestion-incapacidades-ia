@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Cobro Persuasivo y Jurídico (CU-09){% endblock %}
+{% block content %}
+<div class="mb-6">
+  <h1 class="text-2xl font-bold text-slate-900">Módulo de Cartera y Cobro Jurídico (CU-09 / RN-06)</h1>
+  <p class="text-sm text-slate-500">Gestión de Derechos de Petición, Acciones de Tutela, descarga de paquete probatorio ZIP y cierre con recaudo y purga RN-10.</p>
+</div>
+
+{% if not casos %}
+  <div class="bg-white rounded-xl border p-8 text-center text-slate-500">No hay expedientes actualmente en cobro jurídico.</div>
+{% else %}
+<div class="space-y-5 mb-8">
+  {% for c in casos %}
+  <div class="bg-white rounded-xl border border-purple-200 shadow-sm p-5">
+    <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
+      <div>
+        <span class="font-mono font-bold text-purple-900">{{ c.numero_caso }}</span> ·
+        <strong>{{ c.nombre_completo }}</strong> · {{ c.nombre_eps_arl }}
+        <div class="text-xs text-slate-500">Radicado: {{ c.numero_radicado }} · Cobros persuasivos agotados: {{ c.cobros_persuasivos }}/2 · Causal: {{ c.causal_rechazo }}</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-sm font-bold text-purple-900">{{ c.valor_entidad|cop }}</span>
+        <a href="/juridica/cartera/{{ c.id_incapacidad }}/paquete-zip"
+          class="bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-1.5 rounded-lg">
+          ⬇ Paquete Probatorio ZIP
+        </a>
+      </div>
+    </div>
+
+    {% if user.rol in ['Administrador', 'Cartera / Jurídica'] %}
+    <div class="grid md:grid-cols-2 gap-4 border-t pt-3 text-xs">
+      <form method="post" action="/juridica/cartera/{{ c.id_incapacidad }}/actuacion" class="flex flex-wrap gap-2 items-center">
+        <select name="tipo_actuacion" class="border rounded-lg px-2 py-1.5">
+          <option>Derecho de Petición</option>
+          <option>Acción de Tutela</option>
+        </select>
+        <input name="numero_proceso" required placeholder="N° radicado/proceso" class="border rounded-lg px-2.5 py-1.5" />
+        <input name="observaciones" placeholder="Observaciones..." class="border rounded-lg px-2.5 py-1.5" />
+        <button class="bg-purple-800 hover:bg-purple-900 text-white font-semibold px-3 py-1.5 rounded-lg">Registrar Actuación</button>
+      </form>
+
+      <form method="post" action="/juridica/cartera/{{ c.id_incapacidad }}/recaudo" class="flex flex-wrap gap-2 items-center justify-end">
+        <input name="valor_recaudado" type="number" step="1" value="{{ c.valor_entidad|round(0)|int }}" required class="border rounded-lg px-2.5 py-1.5 w-36" />
+        <button class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-3 py-1.5 rounded-lg">
+          ✓ Confirmar Recaudo y Cerrar ('Pagada')
+        </button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if actuaciones %}
+<div class="bg-white rounded-xl border p-5 shadow-sm overflow-x-auto">
+  <h2 class="font-semibold text-slate-900 mb-3">Historial de Actuaciones Jurídicas</h2>
+  <table class="w-full text-xs text-left">
+    <thead class="bg-slate-100 text-slate-600 uppercase">
+      <tr><th class="p-2">Fecha</th><th class="p-2">Caso</th><th class="p-2">Actuación</th><th class="p-2">N° Proceso</th><th class="p-2">Estado</th></tr>
+    </thead>
+    <tbody class="divide-y">
+      {% for a in actuaciones %}
+      <tr>
+        <td class="p-2">{{ a.fecha_pago }}</td>
+        <td class="p-2 font-mono font-bold">{{ a.numero_caso }}</td>
+        <td class="p-2 font-semibold">{{ a.tipo_actuacion_juridica }}</td>
+        <td class="p-2 font-mono">{{ a.numero_proceso_juridico or '-' }}</td>
+        <td class="p-2">{{ a.estado_cartera }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}
