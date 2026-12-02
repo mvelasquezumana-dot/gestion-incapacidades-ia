@@ -7,11 +7,10 @@ Proyecto académico — **Universidad Tecnológica de Pereira (UTP)**
 
 ## Contenido del Repositorio
 
-- `Documento Tecnico Gestion de Incapacidades.pdf` — Análisis, reglas de negocio (`RN-01` a `RN-10`) y especificación técnica UML.
+- `Documento Tecnico Gestion de Incapacidades.pdf` — Análisis, reglas de negocio (`RN-01` a `RN-10`), especificación UML y resultados de analítica para el Club Campestre de Pereira (A y B).
 - `Casos de uso (Plantilla).pdf` — Fichas detalladas de los 12 casos de uso (`CU-01` a `CU-12`).
-- `Incapacidades.drawio` — Los 11 diagramas UML editables (Casos de Uso, Actividades, Estados, Secuencia, Colaboración, Clases, Componentes, Despliegue y MVC).
-- `proyecto-incapacidades-mvc/` — Aplicación web completa en **FastAPI + Jinja2 + SQLite/PostgreSQL + Modelo de IA + Bóveda Cifrada AES-256**.
-  - Incluye `GUIA_EXPLICATIVA.md` explicando cómo funciona cada parte del código.
+- `proyecto-incapacidades-mvc/` — Aplicación web completa en **FastAPI + Jinja2 + Tailwind CSS + Chart.js + SQLite/PostgreSQL + Modelo de IA + Bóveda Cifrada AES-256**.
+  - Incluye `GUIA_EXPLICATIVA.md` explicando la arquitectura, la Analítica Estadística Avanzada y el guion de exposición.
 
 ---
 
