@@ -95,7 +95,7 @@ class CustodiaDocumentalService:
             src.unlink()
 
         acta = {
-            "ley_aplicable": "Ley 1581 de 2012 (Habeas Data) - Regla RN-10",
+            "ley_aplicable": "Ley 1581 de 2012 (Protección de Datos Personales / Habeas Data)",
             "numero_caso": numero_caso,
             "id_soporte": id_soporte,
             "archivo_purgado": ruta_relativa,

@@ -153,7 +153,7 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
             f2_ini, f2_ini, f2_fin, 15, 15, 2_200_000, liq2.valor_total, liq2.valor_empleador, liq2.valor_entidad,
             (hoy - timedelta(days=20)).isoformat(),
             "Tasa histórica media de glosa en Nueva EPS; hacer seguimiento activo.",
-            "Radicada ante Nueva EPS. Lista para cruce de pago en Contabilidad (CU-07)."
+            "Radicada ante Nueva EPS. Lista para cruce de pago en Contabilidad."
         ),
     )
     id2 = cur2.lastrowid
@@ -189,7 +189,7 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
             (hoy - timedelta(days=90)).isoformat(),
             "Alta probabilidad de glosa en Asmet Salud y mora prolongada.",
             "Negativa injustificada tras radicación completa con FURIPS.",
-            "Agotados 2 cobros persuasivos. Trasladada a Cartera / Jurídica (CU-09)."
+            "Agotados 2 cobros persuasivos. Trasladada a Cartera / Jurídica."
         ),
     )
     id3 = cur3.lastrowid
@@ -218,7 +218,7 @@ def _seed_initial_data(conn: sqlite3.Connection) -> None:
             f4_ini, f4_ini, f4_fin, 30, 135, 2_200_000, liq4.valor_total, liq4.valor_empleador, liq4.valor_entidad,
             (hoy - timedelta(days=25)).isoformat(),
             "Ausentismo prolongado (135 días acumulados). Requiere Concepto de Rehabilitación (día 120).",
-            "Prórroga #4 acumulada. Monitoreo activo en CU-08."
+            "Prórroga #4 acumulada. Monitoreo activo de ausentismo prolongado."
         ),
     )
 

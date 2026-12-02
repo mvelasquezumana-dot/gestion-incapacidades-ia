@@ -139,7 +139,7 @@ def ejecutar_conciliacion(
                 INSERT INTO conciliaciones_pagos (
                     id_incapacidad, cedula_colaborador, dias_consignados, valor_consignado,
                     fecha_pago, entidad_pagadora, estado_cartera, observaciones, registrado_por
-                ) VALUES (?, ?, ?, ?, ?, ?, 'Conciliado', 'Cruce exacto exitoso (RN-07)', ?)
+                ) VALUES (?, ?, ?, ?, ?, ?, 'Conciliado', 'Cruce contable exacto exitoso', ?)
                 """,
                 (match["id_incapacidad"], cedula_colaborador.strip(), dias_consignados, valor_consignado, fecha_pago, entidad_pagadora.strip(), user["id_usuario"]),
             )
@@ -156,7 +156,7 @@ def ejecutar_conciliacion(
             set_flash(
                 request,
                 "success",
-                f"Pago conciliado con caso {match['numero_caso']} ('Pagada'). RN-10 ejecutada: {archivados} certificado(s) archivado(s) y {purgados} Epicrisis destruida(s) con acta digital.",
+                f"Pago conciliado con caso {match['numero_caso']} ('Pagada'). Depuración de privacidad ejecutada: {archivados} certificado(s) archivado(s) y {purgados} Epicrisis destruida(s) con acta digital.",
             )
         else:
             conn.execute(
@@ -164,7 +164,7 @@ def ejecutar_conciliacion(
                 INSERT INTO conciliaciones_pagos (
                     id_incapacidad, cedula_colaborador, dias_consignados, valor_consignado,
                     fecha_pago, entidad_pagadora, estado_cartera, observaciones, registrado_por
-                ) VALUES (NULL, ?, ?, ?, ?, ?, 'Saldo no identificado', 'Requiere aclaración con asesor EPS (CU-07 Flujo Alterno 1)', ?)
+                ) VALUES (NULL, ?, ?, ?, ?, ?, 'Saldo no identificado', 'Requiere aclaración con asesor de la EPS', ?)
                 """,
                 (cedula_colaborador.strip(), dias_consignados, valor_consignado, fecha_pago, entidad_pagadora.strip(), user["id_usuario"]),
             )
@@ -381,7 +381,7 @@ def registrar_recaudo_juridico(request: Request, id_incapacidad: int, valor_reca
         archivados, purgados = _ejecutar_depuracion_rn10(conn, id_incapacidad, inc["numero_caso"], user["correo"])
         registrar_auditoria(conn, user["correo"], user["rol"], "RECAUDO_JURIDICO", "incapacidades", id_incapacidad, f"Recaudo ${valor_recaudado:,.0f} | Purgados={purgados}")
         conn.commit()
-        set_flash(request, "success", f"Recaudo jurídico confirmado para {inc['numero_caso']} ('Pagada'). RN-10 ejecutada ({archivados} archivados, {purgados} purgados).")
+        set_flash(request, "success", f"Recaudo jurídico confirmado para {inc['numero_caso']} ('Pagada'). Depuración de privacidad ejecutada ({archivados} archivados, {purgados} purgados).")
     finally:
         conn.close()
     return RedirectResponse(url="/juridica/cartera", status_code=303)

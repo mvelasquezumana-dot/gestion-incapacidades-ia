@@ -108,11 +108,11 @@ def aprobar_verificacion(request: Request, id_incapacidad: int):
             conn.execute("UPDATE incapacidades SET perdida_vigencia = 1 WHERE id_incapacidad = ?", (id_incapacidad,))
             conn.execute(
                 "INSERT INTO notificaciones (destinatario_rol, id_incapacidad, tipo_alerta, mensaje) VALUES (?, ?, 'PERDIDA_VIGENCIA', ?)",
-                ("Auxiliar Admin. de Personal", id_incapacidad, f"[{inc['numero_caso']}] Pérdida de vigencia ante {inc['nombre_eps_arl']} (RN-04). Radicación bloqueada."),
+                ("Auxiliar Admin. de Personal", id_incapacidad, f"[{inc['numero_caso']}] Pérdida de vigencia ante {inc['nombre_eps_arl']}. Radicación bloqueada."),
             )
-            registrar_auditoria(conn, user["correo"], user["rol"], "PERDIDA_VIGENCIA", "incapacidades", id_incapacidad, "Bloqueado por plazo vencido RN-04")
+            registrar_auditoria(conn, user["correo"], user["rol"], "PERDIDA_VIGENCIA", "incapacidades", id_incapacidad, "Bloqueado por plazo legal vencido ante EPS/ARL")
             conn.commit()
-            set_flash(request, "error", f"Alerta de Pérdida de Vigencia (RN-04): el caso {inc['numero_caso']} superó el plazo legal ante {inc['nombre_eps_arl']}.")
+            set_flash(request, "error", f"Alerta de Pérdida de Vigencia: el caso {inc['numero_caso']} superó el plazo legal ante {inc['nombre_eps_arl']}.")
             return RedirectResponse(url="/gestion/verificacion", status_code=303)
 
         # Recalcular IA y liquidación IBC
@@ -357,7 +357,7 @@ def registrar_cobro_persuasivo(request: Request, id_incapacidad: int):
             return RedirectResponse(url="/gestion/radicacion", status_code=303)
         actual = int(inc["cobros_persuasivos"])
         if actual >= 2:
-            set_flash(request, "warning", "Ya se agotaron los 2 cobros persuasivos (RN-06). Debes trasladar el caso a Cartera / Jurídica.")
+            set_flash(request, "warning", "Ya se agotaron los 2 cobros persuasivos. Debes trasladar el caso a Cartera / Jurídica.")
             return RedirectResponse(url="/gestion/radicacion", status_code=303)
         nuevo = actual + 1
         conn.execute("UPDATE incapacidades SET cobros_persuasivos = ? WHERE id_incapacidad = ?", (nuevo, id_incapacidad))
@@ -365,7 +365,7 @@ def registrar_cobro_persuasivo(request: Request, id_incapacidad: int):
         conn.commit()
         msg = f"Cobro persuasivo {nuevo}/2 registrado para {inc['numero_caso']}."
         if nuevo == 2:
-            msg += " Caso listo para traslado a Cartera / Jurídica (CU-09)."
+            msg += " Caso listo para traslado a Cartera / Jurídica."
         set_flash(request, "success", msg)
     finally:
         conn.close()
@@ -374,7 +374,7 @@ def registrar_cobro_persuasivo(request: Request, id_incapacidad: int):
 
 @router.post("/gestion/seguimiento/{id_incapacidad}/trasladar-juridica")
 def trasladar_a_juridica(request: Request, id_incapacidad: int):
-    """CU-06 / CU-09: Traslada expediente con 2 cobros persuasivos a Cartera / Jurídica."""
+    """Traslada expediente con 2 cobros persuasivos a Cartera / Jurídica."""
     user, redir = require_roles(request, ["Auxiliar Admin. de Personal"])
     if redir:
         return redir
@@ -382,7 +382,7 @@ def trasladar_a_juridica(request: Request, id_incapacidad: int):
     try:
         inc = conn.execute("SELECT cobros_persuasivos, numero_caso FROM incapacidades WHERE id_incapacidad = ?", (id_incapacidad,)).fetchone()
         if not inc or int(inc["cobros_persuasivos"]) < 2:
-            set_flash(request, "error", "Según RN-06 debes registrar 2 cobros persuasivos antes de trasladar a Jurídica.")
+            set_flash(request, "error", "Debes registrar 2 cobros persuasivos antes de trasladar el caso a Jurídica.")
             return RedirectResponse(url="/gestion/radicacion", status_code=303)
         conn.execute("UPDATE incapacidades SET en_cobro_juridico = 1, estado_actual = 'Rechazada' WHERE id_incapacidad = ?", (id_incapacidad,))
         conn.execute(
@@ -391,7 +391,7 @@ def trasladar_a_juridica(request: Request, id_incapacidad: int):
         )
         registrar_auditoria(conn, user["correo"], user["rol"], "TRASLADO_JURIDICO", "incapacidades", id_incapacidad, "Habilitado para Cartera / Jurídica")
         conn.commit()
-        set_flash(request, "success", f"Caso {inc['numero_caso']} trasladado a Cartera / Jurídica (CU-09).")
+        set_flash(request, "success", f"Caso {inc['numero_caso']} trasladado a Cartera / Jurídica.")
     finally:
         conn.close()
     return RedirectResponse(url="/gestion/radicacion", status_code=303)

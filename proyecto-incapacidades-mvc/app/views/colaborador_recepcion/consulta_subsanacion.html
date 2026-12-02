@@ -1,15 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Consultar Estado e Historial (CU-03){% endblock %}
+{% block title %}Consultar Estado e Historial{% endblock %}
 {% block content %}
 <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
   <div>
     <h1 class="text-2xl font-bold text-slate-900">
-      {% if user.rol == 'Colaborador' %}Mis Incapacidades y Subsanación (CU-03){% else %}Historial General de Expedientes (CU-03){% endif %}
+      {% if user.rol == 'Colaborador' %}Mis Incapacidades y Subsanación{% else %}Historial General de Expedientes{% endif %}
     </h1>
     <p class="text-sm text-slate-500">Trazabilidad en tiempo real del ciclo de vida: Transcrita → Cobrada → Rechazada / Pagada.</p>
   </div>
-  {% if user.rol in ['Administrador', 'Colaborador', 'Recepcionista', 'Auxiliar Admin. de Personal'] %}
-  <a href="/reportar" class="bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold px-4 py-2 rounded-lg">+ Nuevo Reporte</a>
+  {% if user.rol in ['Colaborador', 'Recepcionista', 'Auxiliar Admin. de Personal'] %}
+  <a href="/reportar" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2 rounded-xl shadow-sm transition">+ Nuevo Reporte</a>
   {% endif %}
 </div>
 
@@ -18,22 +18,22 @@
   <div class="font-semibold text-amber-900 text-sm mb-2">Alertas y Notificaciones Recientes</div>
   <ul class="space-y-1 text-xs text-amber-900 list-disc pl-4">
     {% for n in notificaciones[:5] %}
-    <li><strong>[{{ n.tipo_alerta }}]</strong> {{ n.mensaje }}</li>
+    <li>{{ n.mensaje }}</li>
     {% endfor %}
   </ul>
 </div>
 {% endif %}
 
-<form method="get" action="/mis-incapacidades" class="bg-white rounded-xl border p-4 mb-5 flex flex-wrap gap-3 items-end text-sm">
+<form method="get" action="/mis-incapacidades" class="bg-white rounded-xl border border-slate-200 p-4 mb-5 flex flex-wrap gap-3 items-end text-sm shadow-sm">
   {% if user.rol != 'Colaborador' %}
   <div>
     <label class="block text-xs text-slate-500 mb-1">Cédula</label>
-    <input name="cedula" value="{{ filtro_cedula }}" placeholder="Buscar cédula..." class="border rounded-lg px-3 py-1.5" />
+    <input name="cedula" value="{{ filtro_cedula }}" placeholder="Buscar cédula..." class="border border-slate-300 rounded-lg px-3 py-1.5" />
   </div>
   {% endif %}
   <div>
     <label class="block text-xs text-slate-500 mb-1">Estado</label>
-    <select name="estado" class="border rounded-lg px-3 py-1.5">
+    <select name="estado" class="border border-slate-300 rounded-lg px-3 py-1.5">
       <option value="">Todos</option>
       {% for st in ['Transcrita', 'Cobrada', 'Rechazada', 'Pagada'] %}
       <option value="{{ st }}" {% if filtro_estado == st %}selected{% endif %}>{{ st }}</option>
@@ -42,40 +42,40 @@
   </div>
   <div>
     <label class="block text-xs text-slate-500 mb-1">Entidad EPS/ARL</label>
-    <select name="entidad" class="border rounded-lg px-3 py-1.5">
+    <select name="entidad" class="border border-slate-300 rounded-lg px-3 py-1.5">
       <option value="">Todas</option>
       {% for e in entidades %}
       <option value="{{ e.nit_entidad }}" {% if filtro_entidad == e.nit_entidad %}selected{% endif %}>{{ e.nombre_eps_arl }}</option>
       {% endfor %}
     </select>
   </div>
-  <button class="bg-slate-800 text-white px-4 py-1.5 rounded-lg">Filtrar</button>
-  <a href="/mis-incapacidades" class="text-slate-600 underline text-xs py-2">Limpiar</a>
+  <button class="bg-slate-800 hover:bg-slate-900 text-white px-4 py-1.5 rounded-lg transition">Filtrar</button>
+  <a href="/mis-incapacidades" class="text-teal-700 hover:underline text-xs py-2 font-medium">Limpiar</a>
 </form>
 
 {% if not incapacidades %}
-  <div class="bg-white rounded-xl border p-8 text-center text-slate-500">No se encontraron expedientes con los filtros aplicados.</div>
+  <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500">No se encontraron expedientes con los filtros aplicados.</div>
 {% else %}
 <div class="space-y-4">
   {% for inc in incapacidades %}
-  <div class="bg-white rounded-xl border shadow-sm p-5">
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
     <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
       <div>
-        <span class="font-mono text-sm font-bold text-blue-900">{{ inc.numero_caso }}</span>
+        <span class="font-mono text-sm font-bold text-teal-700">{{ inc.numero_caso }}</span>
         <span class="mx-2 text-slate-300">|</span>
         <span class="font-semibold text-slate-800">{{ inc.nombre_completo }}</span>
         <span class="text-xs text-slate-500">(CC {{ inc.cedula_colaborador }})</span>
         {% if inc.reporte_extemporaneo %}
-          <span class="ml-2 px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-medium">Extemporáneo RN-01</span>
+          <span class="ml-2 px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-medium">Reporte Extemporáneo</span>
         {% endif %}
         {% if inc.perdida_vigencia %}
-          <span class="ml-2 px-2 py-0.5 rounded bg-red-100 text-red-800 text-[11px] font-medium">Pérdida de Vigencia RN-04</span>
+          <span class="ml-2 px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-medium">Pérdida de Vigencia</span>
         {% endif %}
       </div>
       <span class="px-3 py-1 rounded-full text-xs font-bold
         {% if inc.estado_actual == 'Pagada' %}bg-emerald-100 text-emerald-800
-        {% elif inc.estado_actual == 'Cobrada' %}bg-blue-100 text-blue-800
-        {% elif inc.estado_actual == 'Rechazada' %}bg-red-100 text-red-800
+        {% elif inc.estado_actual == 'Cobrada' %}bg-cyan-100 text-cyan-800
+        {% elif inc.estado_actual == 'Rechazada' %}bg-rose-100 text-rose-800
         {% else %}bg-slate-100 text-slate-700{% endif %}">
         {{ inc.estado_actual }}
       </span>
@@ -85,8 +85,8 @@
     <div class="grid grid-cols-4 gap-2 mb-4 text-center text-[11px]">
       {% set pasos = ['Transcrita', 'Cobrada', 'Rechazada', 'Pagada'] %}
       {% for p in pasos %}
-      <div class="py-1 rounded font-medium
-        {% if inc.estado_actual == p %}bg-blue-900 text-white
+      <div class="py-1 rounded-lg font-medium
+        {% if inc.estado_actual == p %}bg-teal-600 text-white
         {% elif (inc.estado_actual == 'Pagada' and p in ['Transcrita','Cobrada']) or (inc.estado_actual == 'Cobrada' and p == 'Transcrita') %}bg-emerald-100 text-emerald-800
         {% else %}bg-slate-100 text-slate-400{% endif %}">
         {{ p }}
@@ -101,15 +101,15 @@
       <div><span class="text-slate-400 block">Liquidación IBC</span>Total: <strong>{{ inc.valor_liquidado|cop }}</strong> (Entidad: {{ inc.valor_entidad|cop }})</div>
     </div>
 
-    <div class="border-t pt-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="border-t border-slate-100 pt-3 flex flex-wrap items-center justify-between gap-3">
       <div class="text-xs">
         <span class="font-semibold text-slate-700">Soportes:</span>
         {% set sops = soportes_map[inc.id_incapacidad] %}
         {% if not sops %}
-          <span class="text-red-600">Sin archivos cargados</span>
+          <span class="text-rose-600">Sin archivos cargados</span>
         {% else %}
           {% for s in sops %}
-          <span class="inline-block mr-2 mb-1 px-2 py-0.5 rounded bg-slate-100 border text-[11px]">
+          <span class="inline-block mr-2 mb-1 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 text-[11px]">
             {{ s.tipo_documento }} — <strong>{{ s.estado_documento }}</strong>
             {% if s.fecha_limite_subsanacion %}(Límite: {{ s.fecha_limite_subsanacion }}){% endif %}
           </span>
@@ -117,9 +117,9 @@
         {% endif %}
       </div>
 
-      {% if inc.estado_actual == 'Transcrita' and user.rol in ['Colaborador', 'Recepcionista', 'Auxiliar Admin. de Personal', 'Administrador'] %}
+      {% if inc.estado_actual == 'Transcrita' and user.rol in ['Colaborador', 'Recepcionista', 'Auxiliar Admin. de Personal'] %}
       <form method="post" action="/subsanar/{{ inc.id_incapacidad }}" enctype="multipart/form-data" class="flex flex-wrap items-center gap-2 text-xs">
-        <select name="tipo_documento" class="border rounded px-2 py-1">
+        <select name="tipo_documento" class="border border-slate-300 rounded-lg px-2 py-1">
           <option>Certificado Médico</option>
           <option>Epicrisis / Historia Clínica</option>
           <option>FURIPS</option>
@@ -127,7 +127,7 @@
           <option>Soporte Subsanación</option>
         </select>
         <input type="file" name="archivo" required accept=".pdf,.jpg,.jpeg,.png" class="text-[11px]" />
-        <button class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1 rounded font-medium">Subsanar / Adjuntar</button>
+        <button class="bg-amber-600 hover:bg-amber-700 text-white px-3 py-1 rounded-lg font-medium transition">Subsanar / Adjuntar</button>
       </form>
       {% endif %}
     </div>

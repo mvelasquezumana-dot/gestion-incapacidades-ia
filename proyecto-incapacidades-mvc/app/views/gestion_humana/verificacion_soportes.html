@@ -1,50 +1,50 @@
 {% extends "base.html" %}
-{% block title %}Verificación Documental e IA (CU-04 / CU-11){% endblock %}
+{% block title %}Verificación Documental e IA{% endblock %}
 {% block content %}
 <div class="mb-6">
-  <h1 class="text-2xl font-bold text-slate-900">Bandeja de Verificación Documental (CU-04 y CU-11)</h1>
-  <p class="text-sm text-slate-500">Validación de requisitos RN-02, vigencia legal RN-04 y evaluación preventiva de riesgo de glosa con IA (CU-12).</p>
+  <h1 class="text-2xl font-bold text-slate-900">Bandeja de Verificación Documental</h1>
+  <p class="text-sm text-slate-500">Validación de soportes obligatorios, vigencia legal ante EPS/ARL y evaluación preventiva de riesgo de glosa con Inteligencia Artificial.</p>
 </div>
 
 {% if not expedientes %}
-  <div class="bg-white rounded-xl border p-8 text-center text-slate-500">No hay incapacidades en estado 'Transcrita' pendientes de verificación.</div>
+  <div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500">No hay incapacidades en estado 'Transcrita' pendientes de verificación.</div>
 {% else %}
 <div class="space-y-5">
   {% for ex in expedientes %}
   {% set inc = ex.inc %}
-  <div class="bg-white rounded-xl border shadow-sm p-5 {% if ex.dias_restantes <= 5 %}border-red-400{% endif %}">
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5 {% if ex.dias_restantes <= 5 %}border-rose-400{% endif %}">
     <div class="flex flex-wrap justify-between items-start gap-3 mb-3">
       <div>
-        <span class="font-mono font-bold text-blue-900">{{ inc.numero_caso }}</span> ·
+        <span class="font-mono font-bold text-teal-700">{{ inc.numero_caso }}</span> ·
         <strong>{{ inc.nombre_completo }}</strong> (CC {{ inc.cedula_colaborador }}) ·
         <span class="text-sm text-slate-600">{{ inc.nombre_eps_arl }}</span>
       </div>
       <div class="flex items-center gap-2 text-xs">
         <span class="px-2.5 py-1 rounded-full font-bold
-          {% if ex.ia.nivel_riesgo == 'Alto' %}bg-red-100 text-red-800
+          {% if ex.ia.nivel_riesgo == 'Alto' %}bg-rose-100 text-rose-800
           {% elif ex.ia.nivel_riesgo == 'Medio' %}bg-amber-100 text-amber-800
           {% else %}bg-emerald-100 text-emerald-800{% endif %}">
           Riesgo IA: {{ ex.ia.puntaje_riesgo }}/100 ({{ ex.ia.nivel_riesgo }})
         </span>
-        <span class="px-2.5 py-1 rounded-full font-semibold {% if ex.dias_restantes <= 5 %}bg-red-600 text-white{% else %}bg-slate-100 text-slate-700{% endif %}">
+        <span class="px-2.5 py-1 rounded-full font-semibold {% if ex.dias_restantes <= 5 %}bg-rose-600 text-white{% else %}bg-slate-100 text-slate-700{% endif %}">
           Vigencia EPS: {{ ex.dias_restantes }} días
         </span>
       </div>
     </div>
 
     <div class="grid md:grid-cols-3 gap-4 text-xs mb-4">
-      <div class="bg-slate-50 p-3 rounded-lg border">
+      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
         <div class="font-semibold text-slate-700 mb-1">Datos Clínicos</div>
         <div>Contingencia: <strong>{{ inc.tipo_contingencia }}</strong></div>
         <div>CIE-10: <strong>{{ inc.codigo_cie10 }}</strong> · {{ inc.dias_totales }} días (Acum: {{ inc.dias_acumulados }}d)</div>
         <div>Expedición: {{ inc.fecha_expedicion }} · IBC estimado: {{ inc.valor_entidad|cop }}</div>
       </div>
 
-      <div class="bg-slate-50 p-3 rounded-lg border">
-        <div class="font-semibold text-slate-700 mb-1">Soportes RN-02</div>
+      <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+        <div class="font-semibold text-slate-700 mb-1">Soportes Requeridos</div>
         <div class="mb-1">Obligatorios: {{ ex.obligatorios|join(', ') }}</div>
         {% if ex.faltantes %}
-          <div class="text-red-700 font-semibold">Faltantes: {{ ex.faltantes|join(', ') }}</div>
+          <div class="text-rose-700 font-semibold">Faltantes: {{ ex.faltantes|join(', ') }}</div>
         {% else %}
           <div class="text-emerald-700 font-semibold">Todos los soportes obligatorios cargados</div>
         {% endif %}
@@ -55,9 +55,9 @@
         </div>
       </div>
 
-      <div class="bg-blue-50 p-3 rounded-lg border border-blue-200">
-        <div class="font-semibold text-blue-900 mb-1">Diagnóstico IA ({{ ex.ia.origen_evaluacion }})</div>
-        <ul class="list-disc pl-4 space-y-0.5 text-blue-900">
+      <div class="bg-teal-50 p-3 rounded-xl border border-teal-200">
+        <div class="font-semibold text-teal-900 mb-1">Diagnóstico IA ({{ ex.ia.origen_evaluacion }})</div>
+        <ul class="list-disc pl-4 space-y-0.5 text-teal-900">
           {% for al in ex.ia.alertas %}
           <li>{{ al }}</li>
           {% endfor %}
@@ -65,21 +65,21 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+    <div class="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
       {% if ex.ya_validado %}
         <span class="text-xs font-semibold text-emerald-700">✓ Soportes ya validados. Continúa en "Radicación y Cobro".</span>
       {% else %}
       <form method="post" action="/gestion/verificacion/{{ inc.id_incapacidad }}/aprobar">
-        <button class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-4 py-2 rounded-lg">
-          ✓ Aprobar Verificación y Validar Plazo (CU-04)
+        <button class="bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold px-4 py-2 rounded-lg shadow-sm transition">
+          ✓ Aprobar Verificación y Validar Plazo
         </button>
       </form>
       {% endif %}
 
       <form method="post" action="/gestion/verificacion/{{ inc.id_incapacidad }}/faltantes" class="flex flex-wrap items-center gap-2 text-xs">
-        <input name="motivo" required placeholder="Ej: Falta Epicrisis o certificado ilegible" class="border rounded-lg px-3 py-1.5 w-64" />
-        <button class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-3 py-1.5 rounded-lg">
-          Notificar Faltantes — Plazo 3d (CU-11)
+        <input name="motivo" required placeholder="Ej: Falta Epicrisis o certificado ilegible" class="border border-slate-300 rounded-lg px-3 py-1.5 w-64" />
+        <button class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-3 py-1.5 rounded-lg transition">
+          Notificar Faltantes (Plazo 3 días)
         </button>
       </form>
     </div>

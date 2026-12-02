@@ -188,7 +188,7 @@ async def radicar_reporte(
         registrar_auditoria(conn, user["correo"], user["rol"], "REPORTAR_INCAPACIDAD", "incapacidades", id_inc, f"Caso {numero_caso}, extemp={extemp}")
         conn.commit()
 
-        aviso = " (Etiquetado como Reporte Extemporáneo >2 días hábiles según RN-01)." if extemp else "."
+        aviso = " (Etiquetado como Reporte Extemporáneo: superó los 2 días hábiles desde la expedición)." if extemp else "."
         set_flash(request, "success", f"Caso {numero_caso} radicado en estado 'Transcrita' con {len(archivos_a_guardar)} soporte(s) cifrado(s){aviso}")
     finally:
         conn.close()
@@ -202,8 +202,18 @@ def consultar_historial(
     cedula: str = "",
     entidad: str = "",
 ):
-    """CU-03: Consultar estado e historial con filtro estricto de privacidad por rol."""
-    user, redir = require_roles(request)
+    """Consultar estado e historial con filtro estricto de privacidad por rol."""
+    user, redir = require_roles(
+        request,
+        [
+            "Colaborador",
+            "Recepcionista",
+            "Auxiliar Admin. de Personal",
+            "Contabilidad / Tesorería",
+            "SG-SST",
+            "Cartera / Jurídica",
+        ],
+    )
     if redir:
         return redir
 

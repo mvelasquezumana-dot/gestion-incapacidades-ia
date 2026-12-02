@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Tablero Predictivo de Riesgo e IA (CU-12){% endblock %}
+{% block title %}Tablero Predictivo de Riesgo e IA{% endblock %}
 {% block content %}
 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
   <div>
-    <h1 class="text-2xl font-bold text-slate-900">Tablero Inteligente de Riesgo y Prioridad de Cobro (CU-12)</h1>
-    <p class="text-sm text-slate-500">Ranking automático generado con <code class="bg-slate-200 px-1.5 py-0.5 rounded text-xs">modelo_rechazo_eps.pkl</code> ponderando valor IBC, vigencia y tasa histórica de glosa por EPS/ARL.</p>
+    <h1 class="text-2xl font-bold text-slate-900">Tablero Inteligente de Riesgo y Prioridad de Cobro</h1>
+    <p class="text-sm text-slate-500">Ranking automático generado por el modelo predictivo de Inteligencia Artificial ponderando valor IBC, vigencia y tasa histórica de glosa por EPS/ARL.</p>
   </div>
   {% if modelo_info %}
-  <div class="bg-blue-950 text-white rounded-xl px-4 py-2.5 text-xs">
-    <div class="font-bold">{{ modelo_info.model_type }} Activo</div>
-    <div class="text-blue-200">Muestras: {{ modelo_info.train_samples }} · Exactitud: {{ modelo_info.train_accuracy_pct }}%</div>
+  <div class="bg-gradient-to-r from-teal-700 to-emerald-700 text-white rounded-xl px-4 py-2.5 text-xs shadow-sm">
+    <div class="font-bold">Modelo Predictivo Activo ({{ modelo_info.model_type }})</div>
+    <div class="text-teal-100">Muestras: {{ modelo_info.train_samples }} · Exactitud: {{ modelo_info.train_accuracy_pct }}%</div>
   </div>
   {% endif %}
 </div>
 
-<div class="bg-white rounded-xl border shadow-sm overflow-x-auto">
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-x-auto">
   <table class="w-full text-xs text-left">
     <thead class="bg-slate-100 text-slate-600 uppercase">
       <tr>
@@ -30,7 +30,7 @@
     <tbody class="divide-y">
       {% for c in casos %}
       <tr>
-        <td class="p-3 font-mono font-bold text-blue-900">{{ c.numero_caso }}</td>
+        <td class="p-3 font-mono font-bold text-teal-700">{{ c.numero_caso }}</td>
         <td class="p-3">
           <div class="font-semibold text-slate-800">{{ c.nombre_completo }}</div>
           <div class="text-slate-500">{{ c.nombre_eps_arl }} (Glosa hist: {{ c.tasa_glosa_historica }}%)</div>
@@ -39,13 +39,13 @@
         <td class="p-3 font-semibold">{{ c.valor_entidad|cop }}</td>
         <td class="p-3">
           <span class="px-2.5 py-1 rounded-full font-bold
-            {% if c.nivel_riesgo_ia == 'Alto' %}bg-red-100 text-red-800
+            {% if c.nivel_riesgo_ia == 'Alto' %}bg-rose-100 text-rose-800
             {% elif c.nivel_riesgo_ia == 'Medio' %}bg-amber-100 text-amber-800
             {% else %}bg-emerald-100 text-emerald-800{% endif %}">
             {{ c.puntaje_riesgo_ia or 0 }}/100 ({{ c.nivel_riesgo_ia or 'Bajo' }})
           </span>
         </td>
-        <td class="p-3 font-bold text-indigo-900">{{ c.prioridad_cobro_ia or 0 }}/100</td>
+        <td class="p-3 font-bold text-teal-800">{{ c.prioridad_cobro_ia or 0 }}/100</td>
         <td class="p-3 text-slate-600 max-w-sm">{{ c.alertas_ia }}</td>
       </tr>
       {% endfor %}

@@ -25,7 +25,7 @@ def require_roles(request: Request, allowed_roles: list[str] | None = None) -> t
     user = get_current_user(request)
     if not user:
         return None, RedirectResponse(url="/login", status_code=303)
-    if allowed_roles and user["rol"] not in allowed_roles and user["rol"] != "Administrador":
+    if allowed_roles and user["rol"] not in allowed_roles:
         set_flash(request, "error", "Acceso denegado: tu rol no tiene permisos para este módulo.")
         return None, RedirectResponse(url=default_home_for_role(user["rol"]), status_code=303)
     return user, None

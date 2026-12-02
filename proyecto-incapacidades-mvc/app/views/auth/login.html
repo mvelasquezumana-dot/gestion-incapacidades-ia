@@ -1,13 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Iniciar Sesión (CU-10){% endblock %}
+{% block title %}Iniciar Sesión — Gestión de Incapacidades y Licencias con IA{% endblock %}
 {% block content %}
-<div class="max-w-4xl mx-auto mt-8 grid md:grid-cols-2 gap-6 items-start">
-  <div class="bg-white rounded-2xl shadow-sm border p-7">
-    <div class="flex items-center gap-3 mb-5">
-      <div class="w-11 h-11 rounded-xl bg-blue-900 text-white flex items-center justify-center font-bold">IA</div>
+<div class="max-w-5xl mx-auto mt-6 grid lg:grid-cols-12 gap-6 items-start">
+  <!-- Formulario de Login -->
+  <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 p-7">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-600 text-white flex items-center justify-center font-bold shadow-sm">IA</div>
       <div>
         <h1 class="text-xl font-bold text-slate-900">Iniciar Sesión</h1>
-        <p class="text-xs text-slate-500">CU-10 · Control de Acceso Basado en Roles (RBAC)</p>
+        <p class="text-xs text-slate-500">Plataforma de Gestión de Incapacidades y Licencias</p>
       </div>
     </div>
 
@@ -15,46 +16,80 @@
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Correo institucional</label>
         <input id="correo" name="correo" type="email" required placeholder="usuario@empresa.co"
-          class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600" />
       </div>
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Contraseña</label>
         <input id="password" name="password" type="password" required placeholder="••••••••"
-          class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600" />
+          class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-600 focus:border-teal-600" />
       </div>
       <button type="submit"
-        class="w-full bg-blue-900 hover:bg-blue-800 text-white font-semibold py-2.5 rounded-lg text-sm transition">
+        class="w-full bg-teal-600 hover:bg-teal-700 text-white font-semibold py-2.5 rounded-xl text-sm shadow-sm transition">
         Ingresar a la plataforma
       </button>
     </form>
-    <p class="mt-4 text-xs text-slate-500">
-      Seguridad: bloqueo automático tras 5 intentos fallidos y cierre de sesión por inactividad (20 min).
-    </p>
+
+    <div class="mt-5 pt-4 border-t border-slate-100 text-xs text-slate-500">
+      Protección activa: control de acceso por roles, bloqueo automático tras 5 intentos fallidos y cierre de sesión tras 20 minutos de inactividad.
+    </div>
   </div>
 
-  <div class="bg-blue-950 text-white rounded-2xl p-6 shadow-sm">
-    <h2 class="text-base font-bold mb-1">Accesos rápidos de demostración</h2>
-    <p class="text-xs text-blue-200 mb-4">Haz clic en cualquier rol para llenar las credenciales (clave: <code class="bg-blue-900 px-1.5 py-0.5 rounded">Demo2026*</code>):</p>
-    <div class="space-y-2 text-xs">
-      {% set demos = [
-        ('Administrador', 'admin@empresa.co', 'CU-01, todos los módulos'),
-        ('Colaborador', 'colaborador@empresa.co', 'CU-02, CU-03, subsanación'),
-        ('Recepcionista', 'recepcion@empresa.co', 'CU-02 soporte presencial'),
-        ('Auxiliar Admin. de Personal', 'auxiliar@empresa.co', 'CU-04, CU-05, CU-06, CU-08, CU-11, CU-12'),
-        ('Contabilidad / Tesorería', 'contabilidad@empresa.co', 'CU-07 conciliación y purga RN-10'),
-        ('SG-SST', 'sgsst@empresa.co', 'CU-07 informe mensual ausentismo'),
-        ('Cartera / Jurídica', 'juridica@empresa.co', 'CU-09 tutela, derecho petición, ZIP')
-      ] %}
-      {% for rol, mail, desc in demos %}
-      <button type="button" onclick="llenar('{{ mail }}')"
-        class="w-full text-left bg-blue-900/70 hover:bg-blue-800 rounded-lg px-3 py-2 flex justify-between items-center transition">
-        <div>
-          <div class="font-semibold text-white">{{ rol }}</div>
-          <div class="text-blue-200 text-[11px]">{{ desc }}</div>
-        </div>
-        <span class="text-blue-300 font-mono text-[11px]">{{ mail }}</span>
-      </button>
-      {% endfor %}
+  <!-- Panel de Accesos Rápidos para Demostración -->
+  <div class="lg:col-span-7 bg-gradient-to-br from-teal-50 via-white to-emerald-50 rounded-2xl border border-teal-200 p-6 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Accesos rápidos de demostración</h2>
+        <p class="text-xs text-slate-600">Haz clic en un perfil para llenar las credenciales automáticamente (clave: <code class="bg-teal-100 text-teal-900 font-semibold px-1.5 py-0.5 rounded">Demo2026*</code>)</p>
+      </div>
+    </div>
+
+    <!-- Perfiles Principales Resaltados -->
+    <div class="mb-4">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-600 text-white">★ Perfiles clave para la exposición</span>
+        <span class="text-[11px] text-slate-500">Flujo completo de punta a punta</span>
+      </div>
+      <div class="space-y-2">
+        {% set clave = [
+          ('1', 'Colaborador', 'colaborador@empresa.co', 'Reporta incapacidad, carga soportes cifrados y consulta su estado'),
+          ('2', 'Auxiliar Admin. de Personal', 'auxiliar@empresa.co', 'Verifica documentos con IA, liquida IBC, radica ante EPS/ARL y monitorea largas'),
+          ('3', 'Contabilidad / Tesorería', 'contabilidad@empresa.co', 'Concilia pagos bancarios y ejecuta depuración de Epicrisis por privacidad'),
+          ('4', 'Administrador', 'admin@empresa.co', 'Gestiona únicamente cuentas de usuario, roles y bitácora de auditoría')
+        ] %}
+        {% for num, rol, mail, desc in clave %}
+        <button type="button" onclick="llenar('{{ mail }}')"
+          class="w-full text-left bg-white hover:bg-teal-50/70 border-2 border-teal-500/70 hover:border-teal-600 rounded-xl px-3.5 py-2.5 flex justify-between items-center gap-3 shadow-sm transition group">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 w-6 h-6 rounded-full bg-teal-600 text-white text-xs font-bold flex items-center justify-center shrink-0">{{ num }}</span>
+            <div>
+              <div class="font-bold text-slate-900 text-sm group-hover:text-teal-800">{{ rol }}</div>
+              <div class="text-slate-600 text-xs">{{ desc }}</div>
+            </div>
+          </div>
+          <span class="text-teal-700 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-md font-mono text-[11px] shrink-0">{{ mail }}</span>
+        </button>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Perfiles Complementarios -->
+    <div class="pt-3 border-t border-teal-200/70">
+      <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500 mb-2">Perfiles complementarios</div>
+      <div class="grid sm:grid-cols-3 gap-2">
+        {% set extra = [
+          ('Recepcionista', 'recepcion@empresa.co', 'Apoyo presencial en reportes'),
+          ('SG-SST', 'sgsst@empresa.co', 'Informe mensual y CSV'),
+          ('Cartera / Jurídica', 'juridica@empresa.co', 'Tutela, petición y ZIP')
+        ] %}
+        {% for rol, mail, desc in extra %}
+        <button type="button" onclick="llenar('{{ mail }}')"
+          class="text-left bg-white/80 hover:bg-white border border-slate-200 hover:border-teal-400 rounded-xl px-3 py-2 transition">
+          <div class="font-semibold text-slate-800 text-xs">{{ rol }}</div>
+          <div class="text-slate-500 text-[11px] leading-snug mb-1">{{ desc }}</div>
+          <div class="text-slate-400 font-mono text-[10px] truncate">{{ mail }}</div>
+        </button>
+        {% endfor %}
+      </div>
     </div>
   </div>
 </div>

@@ -137,3 +137,15 @@ def test_flujo_web_completo_end_to_end():
         r_zip = client.get("/juridica/cartera/3/paquete-zip")
         assert r_zip.status_code == 200
         assert r_zip.headers["content-type"] == "application/zip"
+
+        # 6. Verificar que Administrador SOLO accede a gestión de usuarios y NO a módulos clínicos
+        client.post("/login", data={"correo": "admin@empresa.co", "password": "Demo2026*"})
+        r_adm = client.get("/admin/usuarios")
+        assert r_adm.status_code == 200
+        assert "CU-" not in r_adm.text and "RN-" not in r_adm.text
+        r_den = client.get("/gestion/verificacion", follow_redirects=False)
+        assert r_den.status_code == 303
+        assert r_den.headers["location"] == "/admin/usuarios"
+        r_den2 = client.get("/mis-incapacidades", follow_redirects=False)
+        assert r_den2.status_code == 303
+        assert r_den2.headers["location"] == "/admin/usuarios"

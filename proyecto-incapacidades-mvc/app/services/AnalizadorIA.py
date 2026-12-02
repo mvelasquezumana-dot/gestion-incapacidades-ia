@@ -57,13 +57,13 @@ class AnalizadorIA:
         alertas: List[str] = []
 
         if soportes_faltantes > 0:
-            alertas.append(f"Faltan {soportes_faltantes} soporte(s) obligatorio(s) según RN-02 (alta probabilidad de glosa).")
+            alertas.append(f"Faltan {soportes_faltantes} soporte(s) obligatorio(s) por contingencia (alta probabilidad de glosa).")
         if dias_restantes_vigencia < 0:
-            alertas.append("Pérdida de vigencia: superó el plazo máximo legal ante la EPS/ARL (RN-04).")
+            alertas.append("Pérdida de vigencia: superó el plazo máximo legal ante la EPS/ARL.")
         elif dias_restantes_vigencia <= 10:
             alertas.append(f"Vigencia crítica: solo quedan {dias_restantes_vigencia} días para radicar ante la entidad.")
         if reporte_extemporaneo:
-            alertas.append("Reporte extemporáneo (>2 días hábiles desde expedición, RN-01).")
+            alertas.append("Reporte extemporáneo (superó los 2 días hábiles desde la expedición).")
         if dias_totales > 15 and tipo_contingencia == "Enfermedad General":
             alertas.append("Incapacidad prolongada (>15 días): validar coherencia de código CIE-10 y Epicrisis completa.")
         if tipo_contingencia == "Accidente de Tránsito":
